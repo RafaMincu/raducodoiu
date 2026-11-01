@@ -38,7 +38,7 @@
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
             <a href="#despre" class="hover:text-white transition-colors duration-200">Lucrează cu mine</a>
             <a href="#planuri" class="hover:text-white transition-colors duration-200">Planuri</a>
-            <a href="#contact" class="hover:text-white transition-colors duration-200">Contacteaza-mă</a>
+            <a href="#contact" class="hover:text-white transition-colors duration-200">Contactează-mă</a>
         </nav>
         <!-- <div class="hidden md:flex items-center gap-3"> -->
         <div class="hidden">
