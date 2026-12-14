@@ -65,6 +65,22 @@ class QuizAssessmentTest extends TestCase
             ->assertSee('0712345678');
     }
 
+    public function test_admin_dashboard_shows_summary_and_recent_leads(): void
+    {
+        $this->postJson(route('quiz.store'), $this->validPayload())->assertCreated();
+
+        $this->actingAs(User::factory()->create([
+            'email' => 'owner@example.test',
+            'email_verified_at' => null,
+        ]))
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Dashboard admin')
+            ->assertSee('Total evaluări')
+            ->assertSee('Ana Pop')
+            ->assertSee(route('quiz-leads.index'));
+    }
+
     public function test_quiz_submission_requires_consent_and_valid_answers(): void
     {
         $payload = $this->validPayload();
@@ -80,8 +96,15 @@ class QuizAssessmentTest extends TestCase
 
     public function test_only_the_configured_admin_can_view_quiz_leads(): void
     {
-        $this->actingAs(User::factory()->create(['email' => 'other@example.test']))
+        $otherUser = User::factory()->create(['email' => 'other@example.test']);
+
+        $this->actingAs($otherUser)
             ->get(route('quiz-leads.index'))
+            ->assertForbidden()
+            ->assertSee('Contul conectat nu are permisiunea necesară pentru a vedea evaluările.');
+
+        $this->actingAs($otherUser)
+            ->get(route('admin.dashboard'))
             ->assertForbidden();
 
         $this->actingAs(User::factory()->create([
@@ -89,7 +112,8 @@ class QuizAssessmentTest extends TestCase
             'email_verified_at' => null,
         ]))
             ->get(route('quiz-leads.index'))
-            ->assertForbidden();
+            ->assertOk()
+            ->assertSee('Evaluări primite');
     }
 
     public function test_lead_collection_stays_disabled_until_an_admin_account_is_configured(): void

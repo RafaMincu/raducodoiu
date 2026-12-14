@@ -3,9 +3,15 @@
     <p class="text-gray-400 text-sm mb-6">Mulțumim că te-ai înregistrat! Pentru a începe, trebuie să confirmi adresa ta de e-mail prin linkul trimis în e-mail. Dacă nu ai primit e-mailul, poți solicita altul mai jos.</p>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-400 bg-green-900/20 border border-green-600/30 rounded-xl px-4 py-3">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
+        @if (config('mail.default') === 'log')
+            <div class="mb-4 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm text-orange-200" role="status">
+                Configurarea locală nu trimite emailuri. Linkul de verificare a fost scris în <code class="font-mono">storage/logs/laravel.log</code>.
+            </div>
+        @else
+            <div class="mb-4 rounded-xl border border-green-500/30 bg-green-900/20 px-4 py-3 text-sm font-medium text-green-300" role="status">
+                Un link nou de verificare a fost trimis la adresa de e-mail a contului.
+            </div>
+        @endif
     @endif
 
     <div class="flex items-center justify-between pt-4">

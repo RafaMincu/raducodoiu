@@ -44,9 +44,22 @@
             <a href="{{ request()->routeIs('home') ? '#contact' : $homeUrl . '#contact' }}">Contactează-mă</a>
         </nav>
 
-        <a href="{{ route('quiz') }}" class="site-header__cta">
-            Evaluare
-        </a>
+        <div class="site-header__actions">
+            <a href="{{ route('quiz') }}" class="site-header__cta">
+                Evaluare
+            </a>
+            @auth
+                <div class="site-header__account site-header__account--desktop">
+                    <a class="site-header__account-name" href="{{ route('dashboard') }}" title="Deschide dashboardul">
+                        {{ auth()->user()->name }}
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="site-header__logout" type="submit">Ieșire</button>
+                    </form>
+                </div>
+            @endauth
+        </div>
 
         <details class="site-mobile-nav">
             <summary aria-label="Deschide meniul">
@@ -62,6 +75,20 @@
                     <a href="{{ request()->routeIs('home') ? '#contact' : $homeUrl . '#contact' }}">Contactează-mă</a>
                 </nav>
                 <a href="{{ route('quiz') }}" class="site-mobile-nav__cta">Evaluare</a>
+                @auth
+                    <div class="site-mobile-nav__account">
+                        <div>
+                            <span class="site-mobile-nav__account-label">Conectat ca</span>
+                            <a class="site-mobile-nav__account-name" href="{{ route('dashboard') }}">
+                                {{ auth()->user()->name }}
+                            </a>
+                        </div>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="site-mobile-nav__logout" type="submit">Ieșire din cont</button>
+                        </form>
+                    </div>
+                @endauth
             </div>
         </details>
     </div>

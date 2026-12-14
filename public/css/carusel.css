@@ -66,9 +66,16 @@
 
 .mySwiper .swiper-button-next:hover,
 .mySwiper .swiper-button-prev:hover {
-  background: #f97316;
-  border-color: #fb923c;
+  background: var(--fitness-accent);
+  border-color: var(--fitness-accent-hover);
   transform: scale(1.08);
+}
+
+.mySwiper .swiper-button-next:focus-visible,
+.mySwiper .swiper-button-prev:focus-visible,
+.mySwiper .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid #ff9a76;
+  outline-offset: 3px;
 }
 
 .mySwiper .swiper-button-next:after,
@@ -86,14 +93,29 @@
 }
 
 .mySwiper .swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.45);
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  place-items: center;
+  background: transparent;
   opacity: 1;
 }
 
+.mySwiper .swiper-pagination-bullet::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  content: "";
+}
+
 .mySwiper .swiper-pagination-bullet-active {
-  background: #f97316;
+  background: transparent;
+}
+
+.mySwiper .swiper-pagination-bullet-active::before {
+  background: var(--fitness-accent);
 }
 
 @media (max-width: 640px) {
@@ -123,5 +145,17 @@
   .mySwiper .swiper-slide {
     width: 240px;
     height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mySwiper .swiper-slide img,
+  .mySwiper .swiper-button-next,
+  .mySwiper .swiper-button-prev {
+    transition: none;
+  }
+
+  .mySwiper .swiper-slide-active img {
+    transform: none;
   }
 }

@@ -13,7 +13,7 @@
     @endpush
 
     {{-- ═══════════════ HERO ═══════════════ --}}
-    <section id="acasa" class="fitness-hero">
+    <section id="acasa" class="fitness-hero" data-hero-parallax>
         <div class="fitness-hero__grid">
             <p class="fitness-hero__eyebrow">Antrenor personal în Cluj-Napoca <span aria-hidden="true">·</span> Coaching online</p>
             <h1 class="fitness-hero__title">
@@ -33,48 +33,53 @@
 
             </div>
 
-            <section class="fitness-hero__quiz flex w-full flex-col justify-self-center md:w-[340px]" data-hero-quiz data-quiz-url="{{ route('quiz') }}" aria-label="Alege obiectivul principal">
-                <div class="fitness-hero__quiz-card relative flex flex-col">
-                    <div class="fitness-hero__quiz-top flex items-center justify-between">
-                        <img class="fitness-hero__quiz-brand" src="{{ asset('imagini/logo_rc.svg') }}" alt="" aria-hidden="true" width="30" height="30">
-                        <span class="fitness-hero__quiz-badge">Evaluare gratuită</span>
-                    </div>
-                    <div class="fitness-hero__quiz-progress" role="progressbar" aria-label="Progresul evaluării" aria-valuetext="Pasul 1 din 10" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
-                        <span></span>
-                    </div>
-                    <p class="fitness-hero__quiz-question" id="hero-quiz-question">Care este obiectivul tău?</p>
-                    <div class="fitness-hero__quiz-options" data-hero-quiz-options role="group" aria-labelledby="hero-quiz-question">
-                        <button class="fitness-hero__quiz-option" type="button" data-goal="weight_loss" aria-pressed="false">
-                            <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                            <span>Slăbire și definire</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
-                        </button>
-                        <button class="fitness-hero__quiz-option" type="button" data-goal="strength" aria-pressed="false">
-                            <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
-                            <span>Forță și energie</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
-                        </button>
-                        <button class="fitness-hero__quiz-option" type="button" data-goal="muscle_gain" aria-pressed="false">
-                            <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg>
-                            <span>Masă musculară</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
-                        </button>
-                        <button class="fitness-hero__quiz-option" type="button" data-goal="energy" aria-pressed="false">
-                            <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
-                            <span>Mobilitate și sănătate</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
-                        </button>
-                    </div>
-                    <div class="fitness-hero__response-time">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10" />
-                            <polyline points="12 6 12 12 16 14" />
-                        </svg>
-                        <span>Răspuns în 24h</span>
-                    </div>
-                </div>
-            </section>
-
             <div class="fitness-hero__visual">
                 <div class="fitness-hero__glow" aria-hidden="true"></div>
-                <img class="fitness-hero__athlete" src="{{ asset('imagini/radu.webp') }}"
-                    alt="Radu Codoiu, sportiv și antrenor personal" fetchpriority="high" decoding="async">
+                <picture class="fitness-hero__picture">
+                    <source media="(max-width: 767px)" srcset="{{ asset('imagini/radu.webp') }}">
+                    <img class="fitness-hero__athlete" src="{{ asset('imagini/radu-hero.webp') }}"
+                        alt="Radu Codoiu, sportiv și antrenor personal" fetchpriority="high" decoding="async">
+                </picture>
+                <div class="fitness-hero__thumb-layer" aria-hidden="true">
+                    <img class="fitness-hero__thumb" src="{{ asset('imagini/radu-hero.webp') }}" alt="">
+                </div>
+                <section class="fitness-hero__quiz flex w-full flex-col justify-self-center md:w-[340px]" data-hero-quiz data-quiz-url="{{ route('quiz') }}" aria-label="Alege obiectivul principal">
+                    <div class="fitness-hero__quiz-card relative flex flex-col">
+                        <div class="fitness-hero__quiz-top flex items-center justify-between">
+                            <img class="fitness-hero__quiz-brand" src="{{ asset('imagini/logo_rc.svg') }}" alt="" aria-hidden="true" width="30" height="30">
+                            <span class="fitness-hero__quiz-badge">Evaluare gratuită</span>
+                        </div>
+                        <div class="fitness-hero__quiz-progress" role="progressbar" aria-label="Progresul evaluării" aria-valuetext="Pasul 1 din 10" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                            <span></span>
+                        </div>
+                        <p class="fitness-hero__quiz-question" id="hero-quiz-question">Care este obiectivul tău?</p>
+                        <div class="fitness-hero__quiz-options" data-hero-quiz-options role="group" aria-labelledby="hero-quiz-question">
+                            <button class="fitness-hero__quiz-option" type="button" data-goal="weight_loss" aria-pressed="false">
+                                <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                <span>Slăbire și definire</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
+                            </button>
+                            <button class="fitness-hero__quiz-option" type="button" data-goal="strength" aria-pressed="false">
+                                <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                                <span>Forță și energie</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
+                            </button>
+                            <button class="fitness-hero__quiz-option" type="button" data-goal="muscle_gain" aria-pressed="false">
+                                <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg>
+                                <span>Masă musculară</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
+                            </button>
+                            <button class="fitness-hero__quiz-option" type="button" data-goal="energy" aria-pressed="false">
+                                <svg class="fitness-hero__quiz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+                                <span>Mobilitate și sănătate</span><span class="fitness-hero__quiz-check" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <div class="fitness-hero__response-time">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            <span>Răspuns în 24h</span>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     </section>

@@ -14,7 +14,9 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertDontSee('Ieșire din cont')
+            ->assertDontSee('Conectat ca');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
@@ -28,6 +30,34 @@ class AuthenticationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_unverified_users_can_access_the_dashboard(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Conectat ca')
+            ->assertSee('Ieșire din cont')
+            ->assertSee($user->name)
+            ->assertSee('href="'.route('dashboard').'"', false);
+    }
+
+    public function test_unverified_users_can_login_and_reach_the_dashboard(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $this->followingRedirects()
+            ->post('/login', [
+                'email' => $user->email,
+                'password' => 'password',
+            ])
+            ->assertOk()
+            ->assertSee('Bine ai revenit, '.$user->name);
+
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void

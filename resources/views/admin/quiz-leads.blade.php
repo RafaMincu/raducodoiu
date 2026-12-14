@@ -5,7 +5,10 @@
                 <p class="text-sm font-semibold uppercase tracking-[0.18em] text-orange-400">RaduCodoiu</p>
                 <h1 class="mt-2 text-3xl font-bold text-white">Evaluări primite</h1>
             </div>
-            <a class="text-sm font-semibold text-orange-300 hover:text-orange-200" href="{{ route('home') }}">Înapoi la site</a>
+            <div class="flex flex-wrap gap-4">
+                <a class="text-sm font-semibold text-orange-300 hover:text-orange-200" href="{{ route('admin.dashboard') }}">Dashboard admin</a>
+                <a class="text-sm font-semibold text-orange-300 hover:text-orange-200" href="{{ route('home') }}">Înapoi la site</a>
+            </div>
         </div>
 
         @if (session('status'))

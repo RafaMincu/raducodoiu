@@ -22,6 +22,19 @@ class EmailVerificationTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_verification_screen_explains_when_email_is_only_logged_locally(): void
+    {
+        config(['mail.default' => 'log']);
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)
+            ->withSession(['status' => 'verification-link-sent'])
+            ->get('/verify-email')
+            ->assertOk()
+            ->assertSee('Configurarea locală nu trimite emailuri.')
+            ->assertSee('storage/logs/laravel.log');
+    }
+
     public function test_email_can_be_verified(): void
     {
         $user = User::factory()->unverified()->create();

@@ -57,6 +57,7 @@ class QuizLeadController extends Controller
             'delete_after' => now()->addMonths(config('quiz.retention_months')),
         ]);
 
+
         return response()->json([
             'message' => 'Mulțumesc! Evaluarea ta a fost trimisă și te voi contacta în curând.',
             'id' => $lead->id,
@@ -67,10 +68,24 @@ class QuizLeadController extends Controller
     {
         $this->authorizeAdmin($request);
 
-        QuizLead::query()->where('delete_after', '<=', now())->delete();
+        $this->deleteExpiredLeads();
 
         return view('admin.quiz-leads', [
             'leads' => QuizLead::query()->latest()->paginate(25),
+        ]);
+    }
+
+    public function dashboard(Request $request): View
+    {
+        $this->authorizeAdmin($request);
+        $this->deleteExpiredLeads();
+
+        return view('admin.dashboard', [
+            'leadCount' => QuizLead::query()->count(),
+            'recentLeads' => QuizLead::query()
+                ->latest()
+                ->limit(5)
+                ->get(['id', 'name', 'created_at']),
         ]);
     }
 
@@ -82,13 +97,19 @@ class QuizLeadController extends Controller
         return to_route('quiz-leads.index')->with('status', 'Evaluarea a fost ștearsă.');
     }
 
+    private function deleteExpiredLeads(): void
+    {
+        QuizLead::query()->where('delete_after', '<=', now())->delete();
+    }
+
     private function authorizeAdmin(Request $request): void
     {
         $adminEmail = config('quiz.admin_email');
         $user = $request->user();
+
         abort_unless(
             $adminEmail
-                && $user?->email_verified_at !== null
+                && $user
                 && hash_equals(mb_strtolower($adminEmail), mb_strtolower($user->email)),
             403
         );

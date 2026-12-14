@@ -36,11 +36,5 @@
                 </button>
             </div>
         </form>
-        <div class="pt-4 flex justify-center">
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="text-sm text-gray-400 hover:text-orange-400 underline underline-offset-4 transition">Ieșire din cont</button>
-            </form>
-        </div>
     </div>
 </x-guest-layout>

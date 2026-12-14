@@ -20,13 +20,14 @@ Route::view('/termeni', 'legal.terms')->name('legal.terms');
 Route::view('/cookies', 'legal.cookies')->name('legal.cookies');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/admin', [QuizLeadController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/admin/evaluari', [QuizLeadController::class, 'index'])->name('quiz-leads.index');
     Route::delete('/admin/evaluari/{quizLead}', [QuizLeadController::class, 'destroy'])->name('quiz-leads.destroy');
 });
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
