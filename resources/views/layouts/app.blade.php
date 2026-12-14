@@ -10,7 +10,8 @@
     $siteUrl = 'https://raducodoiu.ro/';
     $homeTitle = 'Antrenor personal la 18GYM, Cluj-Napoca | Radu Codoiu';
     $homeDescription = 'Antrenor personal la 18GYM în Cluj-Napoca. Antrenor și nutriționist acreditat, cu sesiune de probă gratuită de 60 de minute.';
-    $homeImage = $siteUrl . 'imagini/radu_gluga.jpeg';
+    $homeImage = $siteUrl . 'imagini/hero-banner-raducodoiu.jpeg';
+    $personImage = $siteUrl . 'imagini/radu_gluga.jpeg';
   @endphp
   <title>{{ $isHomePage ? $homeTitle : 'RaduCodoiu.ro - ' . (auth()->user()?->name ?? 'Cont') }}</title>
   @if ($isHomePage)
@@ -27,15 +28,13 @@
     <meta property="og:description" content="{{ $homeDescription }}">
     <meta property="og:image" content="{{ $homeImage }}">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1080">
-    <meta property="og:image:height" content="1440">
-    <meta property="og:image:alt" content="Radu Codoiu, antrenor personal">
+    <meta property="og:image:alt" content="Radu Codoiu, antrenor personal la 18GYM, Cluj-Napoca">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $homeTitle }}">
     <meta name="twitter:description" content="{{ $homeDescription }}">
     <meta name="twitter:image" content="{{ $homeImage }}">
-    <meta name="twitter:image:alt" content="Radu Codoiu, antrenor personal">
+    <meta name="twitter:image:alt" content="Radu Codoiu, antrenor personal la 18GYM, Cluj-Napoca">
 
     <script type="application/ld+json">
     {
@@ -70,7 +69,7 @@
           "@@id": "{{ $siteUrl }}#radu-codoiu",
           "name": "Radu Codoiu",
           "url": "{{ $siteUrl }}",
-          "image": "{{ $homeImage }}",
+          "image": "{{ $personImage }}",
           "jobTitle": "Antrenor personal",
           "description": "Sportiv de performanță, antrenor acreditat, nutriționist acreditat și preparator sportiv.",
           "sameAs": [
