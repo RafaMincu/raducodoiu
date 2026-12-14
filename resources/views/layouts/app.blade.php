@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <link rel="icon" href="{{ asset('favicon.ico') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('imagini/logo_rc.svg') }}">
   @php
     $isHomePage = request()->routeIs('home');
     $siteUrl = 'https://raducodoiu.ro/';
