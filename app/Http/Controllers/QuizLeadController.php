@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\QuizLead;
+use App\Services\TelegramNotifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ use Illuminate\View\View;
 
 class QuizLeadController extends Controller
 {
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, TelegramNotifier $telegramNotifier): JsonResponse
     {
         abort_unless(config('quiz.admin_email'), 503, 'Evaluarea nu este momentan configurată pentru primirea cererilor.');
 
@@ -57,6 +58,9 @@ class QuizLeadController extends Controller
             'delete_after' => now()->addMonths(config('quiz.retention_months')),
         ]);
 
+        $nameParts = preg_split('/\s+/u', trim($lead->name), 2);
+        $firstName = is_array($nameParts) ? $nameParts[0] : $lead->name;
+        $telegramNotifier->sendNewLeadAlert($lead->id, $firstName);
 
         return response()->json([
             'message' => 'Mulțumesc! Evaluarea ta a fost trimisă și te voi contacta în curând.',
@@ -85,8 +89,23 @@ class QuizLeadController extends Controller
             'recentLeads' => QuizLead::query()
                 ->latest()
                 ->limit(5)
-                ->get(['id', 'name', 'created_at']),
+                ->get(['id', 'name', 'age', 'sex', 'answers', 'contacted_at', 'created_at']),
         ]);
+    }
+
+    public function toggleContacted(Request $request, QuizLead $quizLead): RedirectResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $wasContacted = $quizLead->contacted_at !== null;
+        $quizLead->contacted_at = $wasContacted ? null : now();
+        $quizLead->save();
+
+        $status = $wasContacted
+            ? 'Evaluarea a fost marcată ca necontactată.'
+            : 'Evaluarea a fost marcată ca contactată.';
+
+        return back()->with('status', $status);
     }
 
     public function destroy(Request $request, QuizLead $quizLead): RedirectResponse

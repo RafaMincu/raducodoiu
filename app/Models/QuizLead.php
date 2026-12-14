@@ -16,6 +16,7 @@ class QuizLead extends Model
         'answers',
         'consent_at',
         'delete_after',
+        'contacted_at',
     ];
 
     protected function casts(): array
@@ -30,6 +31,7 @@ class QuizLead extends Model
             'answers' => 'encrypted:array',
             'consent_at' => 'datetime',
             'delete_after' => 'datetime',
+            'contacted_at' => 'datetime',
         ];
     }
 }

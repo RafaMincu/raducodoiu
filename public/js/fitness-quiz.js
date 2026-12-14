@@ -200,6 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentStep = 0;
   let answers = {};
   let advanceTimeout;
+  let isSubmitting = false;
 
   const initialGoal = new URLSearchParams(window.location.search).get('goal');
   if (questions[0].options.some((option) => option[0] === initialGoal)) {
@@ -332,6 +333,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (submitButton) {
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (isSubmitting) return;
+
       formMessage.hidden = true;
 
       if (!form.checkValidity()) {
@@ -339,6 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      isSubmitting = true;
       submitButton.disabled = true;
       submitButton.textContent = 'Se trimite…';
 
@@ -371,6 +375,7 @@ document.addEventListener('DOMContentLoaded', function () {
           : 'A apărut o problemă la trimitere. Încearcă din nou.';
         formMessage.hidden = false;
       } finally {
+        isSubmitting = false;
         submitButton.disabled = false;
         submitButton.innerHTML = 'Trimite evaluarea <span aria-hidden="true">→</span>';
       }

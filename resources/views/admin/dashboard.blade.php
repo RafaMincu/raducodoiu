@@ -23,6 +23,14 @@
                     {{ $recentLeads->first()?->created_at?->format('d.m.Y H:i') ?? 'Nicio evaluare încă' }}
                 </p>
             </article>
+            <article class="rounded-2xl border border-white/10 bg-gray-900 p-6">
+                <p class="text-sm font-medium text-gray-400">Alerte Telegram</p>
+                @if (filled(config('services.telegram.bot_token')) && filled(config('services.telegram.chat_id')))
+                    <p class="mt-3 text-lg font-semibold text-green-300">Configurate</p>
+                @else
+                    <p class="mt-3 text-sm leading-6 text-orange-200">Neconfigurate. Adaugă TELEGRAM_BOT_TOKEN și TELEGRAM_CHAT_ID în .env.</p>
+                @endif
+            </article>
         </div>
 
         <section aria-labelledby="recent-leads-heading">
@@ -35,12 +43,38 @@
 
             <div class="overflow-hidden rounded-2xl border border-white/10 bg-gray-900">
                 @forelse ($recentLeads as $lead)
-                    <article class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 last:border-b-0">
-                        <h3 class="font-semibold text-white">{{ $lead->name }}</h3>
-                        <time class="text-sm text-gray-400" datetime="{{ $lead->created_at->toIso8601String() }}">
-                            {{ $lead->created_at->format('d.m.Y H:i') }}
-                        </time>
-                    </article>
+                    @php
+                        $goalLabel = match ($lead->answers['goal'] ?? null) {
+                            'weight_loss' => 'Slăbire și definire',
+                            'muscle_gain' => 'Masă musculară',
+                            'strength' => 'Forță',
+                            'energy' => 'Energie și mobilitate',
+                            default => 'Obiectiv nespecificat',
+                        };
+                        $sexLabel = match ($lead->sex) {
+                            'female' => 'Femeie',
+                            'male' => 'Bărbat',
+                            default => 'Nespecificat',
+                        };
+                    @endphp
+                    <a class="admin-recent-lead" href="{{ route('quiz-leads.index') }}#lead-{{ $lead->id }}">
+                        <div class="admin-recent-lead__main">
+                            <div class="admin-recent-lead__identity">
+                                <h3 class="admin-recent-lead__name">{{ $lead->name }}</h3>
+                                <p class="admin-recent-lead__profile">{{ $lead->age }} ani <span aria-hidden="true">·</span> {{ $sexLabel }}</p>
+                            </div>
+                            <span class="admin-recent-lead__goal">{{ $goalLabel }}</span>
+                        </div>
+                        <div class="admin-recent-lead__aside">
+                            <span class="admin-recent-lead__contact-status {{ $lead->contacted_at ? 'admin-recent-lead__contact-status--done' : '' }}">
+                                {{ $lead->contacted_at ? 'Contactat · ' . $lead->contacted_at->format('d.m H:i') : 'De contactat' }}
+                            </span>
+                            <div class="admin-recent-lead__time">
+                                <time datetime="{{ $lead->created_at->toIso8601String() }}">{{ $lead->created_at->format('d.m.Y H:i') }}</time>
+                                <span aria-hidden="true">→</span>
+                            </div>
+                        </div>
+                    </a>
                 @empty
                     <p class="px-5 py-8 text-center text-gray-400">Nu există evaluări înregistrate.</p>
                 @endforelse

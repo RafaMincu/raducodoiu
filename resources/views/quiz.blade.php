@@ -50,14 +50,23 @@
                                 </span>
                             </label>
                         </div>
-                        <label class="quiz-field">
-                            <span>Sex <small>(opțional)</small></span>
-                            <select name="sex">
-                                <option value="">Prefer să nu precizez</option>
-                                <option value="female">Femeie</option>
-                                <option value="male">Bărbat</option>
-                            </select>
-                        </label>
+                        <fieldset class="quiz-field quiz-sex-field">
+                            <legend>Sex <small>(opțional)</small></legend>
+                            <div class="quiz-sex-options">
+                                <label class="quiz-sex-choice">
+                                    <input type="radio" name="sex" value="male">
+                                    <span>Bărbat</span>
+                                </label>
+                                <label class="quiz-sex-choice">
+                                    <input type="radio" name="sex" value="female">
+                                    <span>Femeie</span>
+                                </label>
+                                <label class="quiz-sex-choice">
+                                    <input type="radio" name="sex" value="prefer_not_to_say">
+                                    <span>Prefer să nu spun</span>
+                                </label>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
 
@@ -90,12 +99,12 @@
 
                     <label class="quiz-consent">
                         <input type="checkbox" name="consent" value="1" required>
-                        <span>Îmi dau consimțământul explicit ca răspunsurile și datele mele (inclusiv vârsta și, dacă le completez, înălțimea, greutatea și sexul) să fie prelucrate numai pentru evaluare și contact. Am citit <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener">Politica de confidențialitate</a>, <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener">Termenii</a> și <a href="{{ route('legal.cookies') }}" target="_blank" rel="noopener">Politica de cookies</a>.</span>
+                        <span>Îmi dau consimțământul explicit ca răspunsurile și datele mele (inclusiv vârsta și, dacă le completez, înălțimea, greutatea și sexul) să fie prelucrate numai pentru evaluare și contact. Înțeleg că administratorul primește pe Telegram prenumele meu și un buton către evaluarea din panoul securizat, fără telefon sau răspunsurile mele. Am citit <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener">Politica de confidențialitate</a>, <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener">Termenii</a> și <a href="{{ route('legal.cookies') }}" target="_blank" rel="noopener">Politica de cookies</a>.</span>
                     </label>
 
                     <p class="quiz-form-message" data-form-message role="alert" hidden></p>
                     <button class="quiz-submit" type="submit" data-submit-button>Trimite evaluarea <span aria-hidden="true">→</span></button>
-                    <p class="quiz-privacy-note">Răspunsurile sunt păstrate securizat pe site, nu sunt trimise către WhatsApp și se șterg automat după 6 luni.</p>
+                    <p class="quiz-privacy-note">Răspunsurile complete și numărul de telefon sunt păstrate securizat pe site și nu sunt trimise către WhatsApp sau Telegram. Administratorul primește pe Telegram prenumele tău și un buton către evaluarea din panoul securizat. Răspunsurile se șterg automat după 6 luni.</p>
                 @else
                     <p class="quiz-lead-intro">Evaluarea este gata. Pentru a discuta recomandarea, mă poți suna direct.</p>
                     <a class="quiz-submit quiz-home-link" href="tel:+40742604057">Sună la 0742 604 057 <span aria-hidden="true">→</span></a>
