@@ -27,6 +27,8 @@
     <meta property="og:description" content="{{ $homeDescription }}">
     <meta property="og:image" content="{{ $homeImage }}">
     <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1440">
     <meta property="og:image:alt" content="Radu Codoiu, antrenor personal">
 
     <meta name="twitter:card" content="summary_large_image">
