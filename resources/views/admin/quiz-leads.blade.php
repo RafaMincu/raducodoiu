@@ -194,6 +194,14 @@
                             @else
                                 <span class="lead-card__contact-badge">De contactat</span>
                             @endif
+                            @if ($lead->telegram_link_sent_at)
+                                <span class="lead-card__telegram-badge lead-card__telegram-badge--sent">Link Telegram trimis cu succes</span>
+                                <time datetime="{{ $lead->telegram_link_sent_at->toIso8601String() }}">
+                                    {{ $lead->telegram_link_sent_at->format('d.m.Y, H:i') }}
+                                </time>
+                            @else
+                                <span class="lead-card__telegram-badge">Link Telegram neconfirmat</span>
+                            @endif
                             <form method="post" action="{{ route('quiz-leads.toggle-contacted', $lead) }}">
                                 @csrf
                                 @method('patch')

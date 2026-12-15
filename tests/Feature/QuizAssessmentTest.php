@@ -177,6 +177,7 @@ class QuizAssessmentTest extends TestCase
         $response = $this->postJson(route('quiz.store'), $this->validPayload())->assertCreated();
         $leadId = $response->json('id');
         $leadUrl = route('quiz-leads.index', ['lead' => $leadId]) . '#lead-' . $leadId;
+        $this->assertNotNull(QuizLead::query()->findOrFail($leadId)->telegram_link_sent_at);
 
         Http::assertSent(fn (ClientRequest $request): bool =>
             $request->method() === 'POST'
@@ -189,6 +190,11 @@ class QuizAssessmentTest extends TestCase
                 && !str_contains($request['text'], '0712345678')
                 && !str_contains($request['text'], 'muscle_gain')
         );
+
+        $this->actingAs(User::factory()->create(['email' => 'owner@example.test']))
+            ->get(route('quiz-leads.index'))
+            ->assertOk()
+            ->assertSee('Link Telegram trimis cu succes');
     }
 
     public function test_quiz_submission_sends_telegram_alert_without_localhost_button(): void
@@ -203,6 +209,7 @@ class QuizAssessmentTest extends TestCase
         ]);
 
         $this->postJson(route('quiz.store'), $this->validPayload())->assertCreated();
+        $this->assertNull(QuizLead::query()->firstOrFail()->telegram_link_sent_at);
 
         Http::assertSent(fn (ClientRequest $request): bool =>
             $request->method() === 'POST'
@@ -225,6 +232,7 @@ class QuizAssessmentTest extends TestCase
         $this->postJson(route('quiz.store'), $this->validPayload())->assertCreated();
 
         $this->assertDatabaseCount('quiz_leads', 1);
+        $this->assertNull(QuizLead::query()->firstOrFail()->telegram_link_sent_at);
     }
 
     public function test_quiz_submission_requires_consent_and_valid_answers(): void

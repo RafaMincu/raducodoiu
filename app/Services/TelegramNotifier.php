@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 
 class TelegramNotifier
 {
-    public function sendNewLeadAlert(int $leadId, string $firstName): void
+    public function sendNewLeadAlert(int $leadId, string $firstName): bool
     {
         $botToken = config('services.telegram.bot_token');
         $chatId = config('services.telegram.chat_id');
@@ -16,19 +16,20 @@ class TelegramNotifier
         if (!filled($botToken) || !filled($chatId)) {
             Log::warning('Telegram notification skipped because its bot is not configured.');
 
-            return;
+            return false;
         }
 
         $leadUrl = route('quiz-leads.index', ['lead' => $leadId]) . '#lead-' . $leadId;
         $host = strtolower((string) parse_url($leadUrl, PHP_URL_HOST));
         $scheme = strtolower((string) parse_url($leadUrl, PHP_URL_SCHEME));
+        $linkIncluded = $this->isPubliclyReachableUrl($leadUrl, $host, $scheme);
         $message = [
             'chat_id' => $chatId,
             'text' => 'Ai primit o evaluare nouă de la ' . $firstName . '.',
             'disable_web_page_preview' => true,
         ];
 
-        if ($this->isPubliclyReachableUrl($leadUrl, $host, $scheme)) {
+        if ($linkIncluded) {
             $message['reply_markup'] = [
                 'inline_keyboard' => [[
                     [
@@ -53,7 +54,7 @@ class TelegramNotifier
                 'exception_type' => $exception::class,
             ]);
 
-            return;
+            return false;
         }
 
         if (!$response->successful() || $response->json('ok') !== true) {
@@ -61,13 +62,15 @@ class TelegramNotifier
                 'http_status' => $response->status(),
             ]);
 
-            return;
+            return false;
         }
 
         Log::info('Telegram admin notification accepted.', [
             'lead_id' => $leadId,
             'telegram_message_id' => $response->json('result.message_id'),
         ]);
+
+        return $linkIncluded;
     }
 
     private function isPubliclyReachableUrl(string $url, string $host, string $scheme): bool

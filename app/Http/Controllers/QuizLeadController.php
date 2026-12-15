@@ -60,7 +60,10 @@ class QuizLeadController extends Controller
 
         $nameParts = preg_split('/\s+/u', trim($lead->name), 2);
         $firstName = is_array($nameParts) ? $nameParts[0] : $lead->name;
-        $telegramNotifier->sendNewLeadAlert($lead->id, $firstName);
+        if ($telegramNotifier->sendNewLeadAlert($lead->id, $firstName)) {
+            $lead->telegram_link_sent_at = now();
+            $lead->save();
+        }
 
         return response()->json([
             'message' => 'Mulțumesc! Evaluarea ta a fost trimisă și te voi contacta în curând.',

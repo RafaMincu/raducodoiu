@@ -17,6 +17,7 @@ class QuizLead extends Model
         'consent_at',
         'delete_after',
         'contacted_at',
+        'telegram_link_sent_at',
     ];
 
     protected function casts(): array
@@ -32,6 +33,7 @@ class QuizLead extends Model
             'consent_at' => 'datetime',
             'delete_after' => 'datetime',
             'contacted_at' => 'datetime',
+            'telegram_link_sent_at' => 'datetime',
         ];
     }
 }
