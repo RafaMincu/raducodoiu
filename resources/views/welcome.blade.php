@@ -10,6 +10,7 @@
         <script src="{{ asset('js/carusel.js') }}"></script>
         <script src="{{ asset('js/audio.js') }}"></script>
         <script src="{{ asset('js/hero-quiz.js') }}" defer></script>
+        <script src="{{ asset('js/testimonials.js') }}" defer></script>
     @endpush
 
     {{-- ═══════════════ HERO ═══════════════ --}}
@@ -139,6 +140,193 @@
             </div>
         </div>
     </section>
+
+    {{-- ═══════════════ TESTIMONIALE ═══════════════ --}}
+    @php
+        $testimonialItems = [
+            [
+                'category' => 'transformare',
+                'category_label' => 'Transformare',
+                'name' => 'Sergiu',
+                'initials' => 'S',
+                'metric' => '07.2026–09.2026',
+                'metric_label' => 'transformare',
+                'quote' => 'Sergiu este unul dintre cei mai antrenați și pregătiți clienți ai mei. Cu toate că arăta foarte bine înainte și nu avea nevoie urgentă de un antrenor, a decis să apeleze la mine pentru ceva mai specific, pentru a-și maximiza progresul. Nu îmi place să pun transformări așa rapide, dar și eu am rămas uimit de transformarea lui, având în vedere că ne vedem aproape zilnic. Sergiu este dovada clară că oricine poate apela la cineva mai pregătit și că avem mereu ceva de învățat. Abia aștept să ajungem la scopul pe care și l-a propus.',
+                'program' => 'Relatare de la Radu Codoiu',
+                'source' => 'Radu Codoiu · antrenor',
+                'comparison_images' => [
+                    [
+                        'label' => 'Înainte',
+                        'image' => 'testimoniale/testimonial-01-before.png',
+                        'alt' => 'Sergiu înainte de transformare, iulie 2026',
+                        'show_label' => true,
+                    ],
+                    [
+                        'label' => 'După',
+                        'image' => 'testimoniale/testimonial-01-after.png',
+                        'alt' => 'Sergiu după transformare, septembrie 2026',
+                        'show_label' => true,
+                    ],
+                ],
+            ],
+            [
+                'category' => 'transformare',
+                'category_label' => 'Transformare',
+                'name' => 'Cristina Adam',
+                'initials' => 'CA',
+                'metric' => '-8 kg',
+                'metric_label' => 'în 3 luni',
+                'quote' => 'Ce se poate întâmpla în 3 luni? Vă poate spune Cristina Adam. Poți să îți schimbi complet aspectul, condiția fizică și stilul de viață și să privești totul dintr-o perspectivă cu totul nouă. Este una dintre cele mai rapide transformări, așa că mă bucur că am făcut parte din proces. Felicitări!',
+                'program' => 'Relatare de la Radu Codoiu',
+                'source' => 'Radu Codoiu · antrenor',
+                'comparison_images' => [
+                    [
+                        'label' => 'Înainte',
+                        'image' => 'testimoniale/testimonial-02-before.jpeg',
+                        'alt' => 'Cristina Adam înainte de transformare, cu -10 cm în talie',
+                        'show_label' => true,
+                    ],
+                    [
+                        'label' => 'După',
+                        'image' => 'testimoniale/testimonial-02-after.jpeg',
+                        'alt' => 'Cristina Adam după transformare, cu -8 kg',
+                        'show_label' => true,
+                    ],
+                ],
+            ],
+            [
+                'category' => 'transformare',
+                'category_label' => 'Transformare',
+                'name' => 'Ahmet',
+                'initials' => 'A',
+                'metric' => '-12 kg',
+                'metric_label' => 'în 8 luni',
+                'quote' => 'O nouă transformare în echipă. Ahmet a venit la mine în ianuarie cu dorința de a slăbi câteva kilograme. I-am spus că, dacă o să aibă încredere în proces, poate să își schimbe total stilul de viață. 8 luni mai târziu: -12kg, 3-4 antrenamente pe săptămână, 25 de minute de cardio zilnic, 3-4 mese gătite și merge peste tot cu mâncarea la caserolă. Sunt foarte mândru de acest rezultat, mulțumesc pentru încrederea acordată!!🔥',
+                'program' => 'Relatare de la Radu Codoiu',
+                'source' => 'Radu Codoiu · antrenor',
+                'comparison_images' => [
+                    [
+                        'label' => 'Înainte',
+                        'image' => 'testimoniale/testimonial-03-before.jpeg',
+                        'alt' => 'Ahmet înainte de transformare, cu 87 kg',
+                        'show_label' => true,
+                    ],
+                    [
+                        'label' => 'După',
+                        'image' => 'testimoniale/testimonial-03-after.jpeg',
+                        'alt' => 'Ahmet după transformare, cu 75 kg',
+                        'show_label' => true,
+                    ],
+                ],
+            ],
+            [
+                'category' => 'transformare',
+                'category_label' => 'Transformare',
+                'name' => 'Iernutan',
+                'initials' => 'I',
+                'metric' => '-35 kg',
+                'metric_label' => 'de la 110 kg la 75 kg',
+                'quote' => 'Încă un stil de viață schimbat! De la o viață normală, cu ieșiri și distracții specifice vârstei, la un sportiv adevărat! Disciplina și încrederea în proces au dus la acest rezultat de care sunt foarte mândru! De la 110 kg la 75 kg și direct pe scena Campionatului Național de culturism și fitness. Felicitări, bro! 🔥❤️ Dacă vrei și tu să începi o pregătire de concurs și vrei un antrenor implicat și 100% acolo pentru tine, te aștept cu un mesaj în privat!',
+                'program' => 'Relatare de la Radu Codoiu',
+                'source' => 'Radu Codoiu · antrenor',
+                'comparison_images' => [
+                    [
+                        'label' => 'Înainte',
+                        'image' => 'testimoniale/testimonial-04-before.jpeg',
+                        'alt' => 'Iernutan înainte de transformare, la 110 kg',
+                        'show_label' => true,
+                    ],
+                    [
+                        'label' => 'După',
+                        'image' => 'testimoniale/testimonial-04-after.jpeg',
+                        'alt' => 'Iernutan după transformare, la 75 kg',
+                        'show_label' => true,
+                    ],
+                ],
+            ],
+        ];
+
+    @endphp
+
+        <section id="testimoniale" class="testimonial-demo" aria-labelledby="testimoniale-titlu">
+            <div class="testimonial-demo__glow" aria-hidden="true"></div>
+            <div class="testimonial-demo__inner">
+                <header class="testimonial-demo__header">
+                    <div>
+                        <h2 id="testimoniale-titlu" class="testimonial-demo__title">
+                            Transformări care <span>inspiră.</span>
+                        </h2>
+                    </div>
+                </header>
+
+                <div class="testimonial-demo__carousel" role="region" aria-roledescription="carousel"
+                    data-single-card="{{ count($testimonialItems) === 1 ? 'true' : 'false' }}"
+                    data-card-count="{{ count($testimonialItems) }}"
+                    data-has-overflow="false"
+                    aria-label="Povești de transformare și testimoniale">
+                    <div class="testimonial-demo__track" id="testimonial-demo-track" data-testimonial-track
+                        tabindex="0" aria-label="Listă de testimoniale">
+                        @foreach ($testimonialItems as $testimonial)
+                            <article class="testimonial-story{{ !empty($testimonial['comparison_images']) ? ' testimonial-story--comparison' : '' }}"
+                                data-category="{{ $testimonial['category'] }}"
+                                role="group" aria-roledescription="slide"
+                                aria-label="{{ $loop->iteration }} din {{ count($testimonialItems) }}: {{ $testimonial['name'] }}">
+                                @if (!empty($testimonial['comparison_images']))
+                                    <div class="testimonial-story__media testimonial-story__media--comparison"
+                                        role="group" aria-label="Fotografii înainte și după pentru {{ $testimonial['name'] }}">
+                                        @foreach ($testimonial['comparison_images'] as $comparisonImage)
+                                            <figure class="testimonial-story__panel">
+                                                <img class="testimonial-story__panel-image"
+                                                    src="{{ asset('imagini/' . $comparisonImage['image']) }}"
+                                                    alt="{{ $comparisonImage['alt'] }}" loading="eager" decoding="async">
+                                                @if (!empty($comparisonImage['show_label']))
+                                                    <figcaption>{{ $comparisonImage['label'] }}</figcaption>
+                                                @endif
+                                            </figure>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <div class="testimonial-story__media"
+                                        data-image-fit="{{ $testimonial['image_fit'] ?? 'cover' }}">
+                                        <img src="{{ asset('imagini/' . $testimonial['image']) }}"
+                                            alt="{{ $testimonial['image_alt'] ?? ('Imagine testimonial pentru ' . $testimonial['name']) }}"
+                                            loading="eager" decoding="async">
+                                    </div>
+                                @endif
+                                <div class="testimonial-story__copy">
+                                    <div class="testimonial-story__text">
+                                        <strong>{{ $testimonial['name'] }}</strong>
+                                        <blockquote>{{ $testimonial['quote'] }}</blockquote>
+                                        @if (!empty($testimonial['source']))
+                                            <cite class="testimonial-story__source">{{ $testimonial['source'] }}</cite>
+                                        @endif
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    <div class="testimonial-demo__toolbar" role="group" aria-label="Navigare testimoniale">
+                        <button type="button" class="testimonial-demo__arrow" data-testimonial-prev
+                            aria-label="Testimonial anterior" aria-controls="testimonial-demo-track">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <button type="button" class="testimonial-demo__arrow" data-testimonial-next
+                            aria-label="Testimonial următor" aria-controls="testimonial-demo-track">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="testimonial-demo__progress" role="progressbar"
+                        aria-label="Progres în lista testimonialelor" aria-valuemin="1"
+                        aria-valuemax="{{ count($testimonialItems) }}"
+                        aria-valuenow="1" data-testimonial-progress>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
 
     {{-- ═══════════════ PLANURI ═══════════════ --}}
     <section id="planuri" class="py-24 bg-gray-950">

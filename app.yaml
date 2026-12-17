@@ -1,8 +1,16 @@
 kind: wasmer.io/App.v0
 name: raducodoiu
+app_id: da_nVEIoteUAz53
 owner: rafamincu
 package: .
-app_id: da_nVEIoteUAz53
+locality:
+  regions:
+  - fr-roub1
+env:
+  DB_CONNECTION: mysql
+capabilities:
+  database:
+    engine: mysql
 jobs:
 - name: after_deploy
   trigger: post-deployment
@@ -30,3 +38,4 @@ annotations:
   anybuild.run/version: 0.34.0
   wasmer.io/version: 7.6.0
 enable_email: true
+enableDatabase: true

@@ -28,12 +28,40 @@ class QuizAssessmentTest extends TestCase
 
     public function test_quiz_page_and_legal_pages_are_available(): void
     {
-        $this->get(route('home'))
+        $home = $this->get(route('home'));
+        $home
             ->assertOk()
             ->assertSee('Care este obiectivul tău?')
+            ->assertSee('Sergiu')
+            ->assertSee('testimonial-01-before.png')
+            ->assertSee('testimonial-01-after.png')
+            ->assertSee('Sergiu înainte de transformare, iulie 2026')
+            ->assertSee('Sergiu după transformare, septembrie 2026')
+            ->assertSee('Cristina Adam')
+            ->assertSee('testimonial-02-before.jpeg')
+            ->assertSee('testimonial-02-after.jpeg')
+            ->assertSee('Cristina Adam înainte de transformare, cu -10 cm în talie')
+            ->assertSee('Ahmet')
+            ->assertSee('testimonial-03-before.jpeg')
+            ->assertSee('testimonial-03-after.jpeg')
+            ->assertSee('3-4 antrenamente pe săptămână')
+            ->assertSee('Iernutan')
+            ->assertSee('testimonial-04-before.jpeg')
+            ->assertSee('testimonial-04-after.jpeg')
+            ->assertSee('Campionatului Național de culturism și fitness')
+            ->assertSee('Radu Codoiu · antrenor')
+            ->assertSee('data-card-count="4"', false)
+            ->assertSee('data-has-overflow="false"', false)
+            ->assertDontSee('data-testimonial-count', false)
+            ->assertDontSee('Andrei M.')
             ->assertSee('data-goal="muscle_gain"', false)
             ->assertSee('data-quiz-url="'.route('quiz').'"', false)
             ->assertDontSee('Continuă evaluarea');
+
+        $this->assertSame(
+            8,
+            substr_count($home->getContent(), 'loading="eager" decoding="async"')
+        );
 
         $this->get(route('quiz'))
             ->assertOk()
