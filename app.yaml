@@ -14,19 +14,21 @@ capabilities:
 jobs:
 - name: after_deploy
   trigger: post-deployment
+  retries: 3
+  timeout: 5m
   action:
     execute:
       command: after_deploy
 annotations:
   anybuild.run/config:
     commands:
-      build: composer install --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction && composer run-script post-update-cmd && npm run build && mkdir -p database && touch database/database.sqlite && php artisan migrate --force
+      build: composer install --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction && composer run-script post-update-cmd && npm run build
       install: ''
       start: ''
     composer_build_script: post-update-cmd
     composer_enable: true
     name: out
-    node_build_command: composer install --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction && composer run-script post-update-cmd && npm run build && mkdir -p database && touch database/database.sqlite && php artisan migrate --force
+    node_build_command: composer install --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction && composer run-script post-update-cmd && npm run build
     node_install_inputs:
     - package.json
     node_package_manager: npm
