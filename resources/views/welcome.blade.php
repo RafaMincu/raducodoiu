@@ -2,12 +2,12 @@
 
     @push('styles')
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-        <link rel="stylesheet" href="{{ asset('css/carusel.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/carusel.css') }}?v={{ filemtime(public_path('css/carusel.css')) }}">
     @endpush
 
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-        <script src="{{ asset('js/carusel.js') }}"></script>
+        <script src="{{ asset('js/carusel.js') }}?v={{ filemtime(public_path('js/carusel.js')) }}"></script>
         <script src="{{ asset('js/testimonials.js') }}" defer></script>
     @endpush
 
@@ -507,50 +507,50 @@
     </section>
 
     {{-- ═══════════════ CONTACT ═══════════════ --}}
-    <section id="contact" class="relative isolate overflow-hidden bg-gray-950 py-20 sm:py-28">
+    <section id="contact" class="relative isolate overflow-hidden bg-gray-950 py-12 sm:py-16">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
             <div class="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-orange-600/10 blur-3xl"></div>
             <div class="absolute right-0 top-1/3 h-64 w-64 rounded-full bg-emerald-500/[0.06] blur-3xl"></div>
         </div>
 
-        <div class="mx-auto max-w-6xl px-5 sm:px-6">
-            <header class="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-                <p class="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-orange-400">
+        <div class="mx-auto max-w-5xl px-5 sm:px-6">
+            <header class="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+                <p class="mb-3 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-orange-400">
                     <span class="h-px w-7 bg-orange-500/70"></span>
                     Contact
                     <span class="h-px w-7 bg-orange-500/70"></span>
                 </p>
-                <h2 class="text-3xl font-bold tracking-tight text-white playfair sm:text-4xl lg:text-5xl">
+                <h2 class="text-2xl font-bold tracking-tight text-white playfair sm:text-3xl lg:text-4xl">
                     Hai să stabilim primul pas
                 </h2>
-                <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-400 sm:text-lg">
+                <p class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400 sm:text-base">
                     Alege varianta potrivită pentru tine: începe cu o evaluare ghidată sau discută direct cu mine.
                 </p>
             </header>
 
-            <div class="grid gap-4 md:grid-cols-2">
-                <article class="group flex h-full flex-col rounded-3xl border border-orange-500/25 bg-gray-900/80 p-6 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-orange-950/20 sm:p-8">
+            <div class="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+                <article class="group flex h-full flex-col rounded-2xl border border-orange-500/25 bg-gray-900/80 p-5 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-orange-950/20 sm:p-6">
                     <div class="flex items-center justify-between gap-4">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-400 ring-1 ring-inset ring-orange-500/20">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400 ring-1 ring-inset ring-orange-500/20">
                             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M8 6h13M8 12h13M8 18h13" />
                                 <path d="M3 6h.01M3 12h.01M3 18h.01" />
                             </svg>
                         </div>
-                        <span class="rounded-full border border-orange-500/20 bg-orange-500/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-300">
+                        <span class="contact-recommended-pulse rounded-full border border-orange-500/20 bg-orange-500/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-300">
                             Recomandat
                         </span>
                     </div>
 
-                    <h3 class="mt-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    <h3 class="mt-4 text-xl font-semibold tracking-tight text-white sm:text-2xl">
                         Începe cu evaluarea
                     </h3>
-                    <p class="mt-3 max-w-xl text-sm leading-6 text-gray-400 sm:text-base">
-                        Răspunde la 10 întrebări despre obiectivul, experiența și programul tău. Împreună conturăm următorul pas.
+                    <p class="mt-2 max-w-xl text-sm leading-5 text-gray-400">
+                        Răspunde la 10 întrebări despre obiectivul, experiența și programul tău. În doar 1 minut conturăm următorul pas.
                     </p>
 
-                    <div class="mt-auto flex flex-col gap-4 pt-7 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
                         <span class="text-xs font-medium tracking-wide text-gray-500">10 întrebări <span class="mx-1.5 text-gray-700">·</span> Gratuit</span>
                         <a href="{{ route('quiz') }}"
                             class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-950/30 transition hover:bg-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
@@ -564,25 +564,25 @@
                     </div>
                 </article>
 
-                <article class="group flex h-full flex-col rounded-3xl border border-emerald-500/20 bg-gray-900/80 p-6 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-emerald-950/20 sm:p-8">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+                <article class="group flex h-full flex-col rounded-2xl border border-emerald-500/20 bg-gray-900/80 p-5 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-emerald-950/20 sm:p-6">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                         </svg>
                     </div>
 
-                    <p class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
+                    <p class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
                         Conversație directă
                     </p>
-                    <h3 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    <h3 class="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
                         Scrie-mi pe WhatsApp
                     </h3>
-                    <p class="mt-3 text-sm leading-6 text-gray-400 sm:text-base">
-                        Ai o întrebare despre antrenamente, planuri sau colaborare? Scrie-mi și discutăm.
+                    <p class="mt-2 text-sm leading-5 text-gray-400">
+                        Ai o întrebare despre antrenamente, planuri sau colaborare? Apasă butonul.
                     </p>
 
-                    <div class="mt-auto pt-7">
+                    <div class="mt-auto pt-4">
                         <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Radu! Am văzut site-ul tău și aș vrea să discutăm despre antrenamente. Cum putem începe?') }}"
                             target="_blank" rel="noopener noreferrer"
                             class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-emerald-500/40 px-5 py-3 text-sm font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">
@@ -597,10 +597,10 @@
                 </article>
             </div>
 
-            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <div class="mx-auto mt-4 grid max-w-4xl gap-3 sm:grid-cols-2">
                 <a href="tel:+40742604057"
-                    class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 transition hover:border-orange-500/30 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
+                    class="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 transition hover:border-orange-500/30 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-500/10 text-orange-400">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -614,8 +614,8 @@
 
                 <a href="https://www.google.com/maps/dir/?api=1&destination=18GYM%2C%20Strada%20Taberei%204%2C%20400512%20Cluj-Napoca"
                     target="_blank" rel="noopener noreferrer"
-                    class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 transition hover:border-orange-500/30 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
+                    class="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 transition hover:border-orange-500/30 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-500/10 text-orange-400">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
@@ -629,7 +629,7 @@
                 </a>
             </div>
 
-            <p class="mt-6 text-center text-sm text-gray-500">
+            <p class="mt-4 text-center text-xs text-gray-500">
                 Antrenamente în sală sau online.
             </p>
         </div>
