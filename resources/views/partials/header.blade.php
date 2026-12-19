@@ -40,7 +40,9 @@
 
         <nav class="site-nav site-nav--desktop" aria-label="Navigare principală">
             <a href="{{ request()->routeIs('home') ? '#despre' : $homeUrl . '#despre' }}">Lucrează cu mine</a>
+            <a href="{{ request()->routeIs('home') ? '#testimoniale' : $homeUrl . '#testimoniale' }}">Rezultate</a>
             <a href="{{ request()->routeIs('home') ? '#planuri' : $homeUrl . '#planuri' }}">Planuri</a>
+            <a href="{{ request()->routeIs('home') ? '#galerie-radu' : $homeUrl . '#galerie-radu' }}">Galerie Radu</a>
             <a href="{{ request()->routeIs('home') ? '#contact' : $homeUrl . '#contact' }}">Contactează-mă</a>
         </nav>
 
@@ -71,7 +73,9 @@
             <div class="site-mobile-nav__panel">
                 <nav class="site-mobile-nav__links" aria-label="Navigare mobilă">
                     <a href="{{ request()->routeIs('home') ? '#despre' : $homeUrl . '#despre' }}">Lucrează cu mine</a>
+                    <a href="{{ request()->routeIs('home') ? '#testimoniale' : $homeUrl . '#testimoniale' }}">Rezultate</a>
                     <a href="{{ request()->routeIs('home') ? '#planuri' : $homeUrl . '#planuri' }}">Planuri</a>
+                    <a href="{{ request()->routeIs('home') ? '#galerie-radu' : $homeUrl . '#galerie-radu' }}">Galerie Radu</a>
                     <a href="{{ request()->routeIs('home') ? '#contact' : $homeUrl . '#contact' }}">Contactează-mă</a>
                 </nav>
                 <a href="{{ route('quiz') }}" class="site-mobile-nav__cta">Evaluare</a>

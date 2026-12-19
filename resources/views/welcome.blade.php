@@ -86,12 +86,13 @@
     </section>
 
     {{-- ═══════════════ DESPRE ═══════════════ --}}
-    <section id="despre" class="py-12 lg:py-20 bg-gray-900">
+    <section id="despre" aria-labelledby="despre-heading" class="py-12 lg:py-20 bg-gray-900">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-8 lg:mb-10">
-                <h2 class="text-3xl lg:text-4xl font-bold tracking-tight playfair mb-4 text-white">De ce să lucrezi cu
-                    mine?</h2>
-                <div class="max-w-2xl mx-auto text-center md:text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="max-w-2xl mx-auto lg:mx-0">
+                    <h2 id="despre-heading"
+                        class="text-3xl lg:text-4xl font-bold tracking-tight playfair mb-4 text-center lg:text-left text-white">
+                        De ce să lucrezi cu mine?</h2>
                     <ul class="text-gray-400 text-base md:text-lg list-none space-y-4 mt-6">
                         <li class="flex items-start text-left"><span class="mr-2 text-amber-500 select-none">•</span>
                             <span><strong>Experiență Directă:</strong> Am testat disciplina și optimizarea formei
@@ -110,32 +111,48 @@
                         </li>
                     </ul>
                 </div>
-            </div>
-            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mt-12 lg:mt-16">
-                <div>
-                    <h3
-                        class="text-3xl lg:text-4xl font-bold tracking-tight playfair mb-4 lg:mb-6 text-center lg:text-left text-white">
-                        Pentru fiecare obiectiv</h3>
-                    <p class="text-gray-400 text-base lg:text-lg mb-6 lg:mb-8 text-center lg:text-left">Indiferent dacă
-                        vrei să slăbești, să câștigi masă musculară sau doar să te simți mai bine.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <article class="p-5 bg-gray-800 rounded-2xl text-center">
-                            <h4 class="font-semibold text-white mb-2">💪 Forță</h4>
-                            <p class="text-gray-400 text-sm">Planuri progresive.</p>
-                        </article>
-                        <article class="p-5 bg-gray-800 rounded-2xl text-center">
-                            <h4 class="font-semibold text-white mb-2">🔥 Ardere</h4>
-                            <p class="text-gray-400 text-sm">Sesiuni HIIT.</p>
-                        </article>
-                        <article class="p-5 bg-gray-800 rounded-2xl text-center">
-                            <h4 class="font-semibold text-white mb-2">🧘 Recuperare</h4>
-                            <p class="text-gray-400 text-sm">Mobilitate și stretching.</p>
-                        </article>
-                    </div>
-                </div>
-                <div class="relative pt-6 lg:pt-0">
+                <div class="relative">
                     <img src="{{ asset('imagini/radu2.jpg') }}" alt="Antrenor și sportiv"
                         class="rounded-2xl shadow-2xl shadow-gray-800/50 w-full object-cover">
+                </div>
+            </div>
+            <div class="mt-12 border-t border-white/10 pt-10 lg:mt-16 lg:pt-12">
+                <div class="max-w-3xl mb-8 text-center lg:text-left">
+                    <h3
+                        class="text-3xl lg:text-4xl font-bold tracking-tight playfair mb-3 text-white">
+                        Pentru fiecare obiectiv</h3>
+                    <p class="text-gray-400 text-base lg:text-lg">Indiferent dacă vrei să slăbești, să câștigi masă
+                        musculară sau doar să te simți mai bine.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
+                    <article class="bg-gray-900 p-6 lg:p-7">
+                        <svg class="mb-5 h-7 w-7 text-orange-500" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12" />
+                        </svg>
+                        <h4 class="text-xl font-bold text-white">Forță</h4>
+                        <p class="mt-2 text-sm leading-6 text-gray-400">Progres controlat, adaptat nivelului și obiectivului tău.</p>
+                    </article>
+                    <article class="bg-gray-900 p-6 lg:p-7">
+                        <svg class="mb-5 h-7 w-7 text-orange-500" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22c4.4 0 8-3.3 8-7.5 0-3-1.7-5.5-4.5-7.5.1 2.2-.9 3.8-2.5 4.7.2-3.3-1.5-6.5-4.5-8.7.2 3.8-4.5 6.5-4.5 11.5C4 18.7 7.6 22 12 22Z" />
+                        </svg>
+                        <h4 class="text-xl font-bold text-white">Ardere</h4>
+                        <p class="mt-2 text-sm leading-6 text-gray-400">Antrenament și alimentație susținute pentru rezultate durabile.</p>
+                    </article>
+                    <article class="bg-gray-900 p-6 lg:p-7">
+                        <svg class="mb-5 h-7 w-7 text-orange-500" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="5" r="2" />
+                            <path d="M12 7v5M8 10l4 2 4-2M12 12l-3 5M12 12l3 5M9 17l-3 3M15 17l3 3" />
+                        </svg>
+                        <h4 class="text-xl font-bold text-white">Recuperare</h4>
+                        <p class="mt-2 text-sm leading-6 text-gray-400">Mobilitate, echilibru și revenire treptată, potrivite stilului tău de viață.</p>
+                    </article>
                 </div>
             </div>
         </div>
@@ -147,24 +164,24 @@
             [
                 'category' => 'transformare',
                 'category_label' => 'Transformare',
-                'name' => 'Sergiu',
-                'initials' => 'S',
-                'metric' => '07.2026–09.2026',
-                'metric_label' => 'transformare',
-                'quote' => 'Sergiu este unul dintre cei mai antrenați și pregătiți clienți ai mei. Cu toate că arăta foarte bine înainte și nu avea nevoie urgentă de un antrenor, a decis să apeleze la mine pentru ceva mai specific, pentru a-și maximiza progresul. Nu îmi place să pun transformări așa rapide, dar și eu am rămas uimit de transformarea lui, având în vedere că ne vedem aproape zilnic. Sergiu este dovada clară că oricine poate apela la cineva mai pregătit și că avem mereu ceva de învățat. Abia aștept să ajungem la scopul pe care și l-a propus.',
+                'name' => 'Iernutan',
+                'initials' => 'I',
+                'metric' => '-35 kg',
+                'metric_label' => 'de la 110 kg la 75 kg',
+                'quote' => 'Încă un stil de viață schimbat! De la o viață normală, cu ieșiri și distracții specifice vârstei, la un sportiv adevărat! Disciplina și încrederea în proces au dus la acest rezultat de care sunt foarte mândru! De la 110 kg la 75 kg și direct pe scena Campionatului Național de culturism și fitness. Felicitări, bro! 🔥❤️ Dacă vrei și tu să începi o pregătire de concurs și vrei un antrenor implicat și 100% acolo pentru tine, te aștept cu un mesaj în privat!',
                 'program' => 'Relatare de la Radu Codoiu',
                 'source' => 'Radu Codoiu · antrenor',
                 'comparison_images' => [
                     [
                         'label' => 'Înainte',
-                        'image' => 'testimoniale/testimonial-01-before.png',
-                        'alt' => 'Sergiu înainte de transformare, iulie 2026',
+                        'image' => 'testimoniale/testimonial-04-before.jpeg',
+                        'alt' => 'Iernutan înainte de transformare, la 110 kg',
                         'show_label' => true,
                     ],
                     [
                         'label' => 'După',
-                        'image' => 'testimoniale/testimonial-01-after.png',
-                        'alt' => 'Sergiu după transformare, septembrie 2026',
+                        'image' => 'testimoniale/testimonial-04-after.jpeg',
+                        'alt' => 'Iernutan după transformare, la 75 kg',
                         'show_label' => true,
                     ],
                 ],
@@ -222,24 +239,24 @@
             [
                 'category' => 'transformare',
                 'category_label' => 'Transformare',
-                'name' => 'Iernutan',
-                'initials' => 'I',
-                'metric' => '-35 kg',
-                'metric_label' => 'de la 110 kg la 75 kg',
-                'quote' => 'Încă un stil de viață schimbat! De la o viață normală, cu ieșiri și distracții specifice vârstei, la un sportiv adevărat! Disciplina și încrederea în proces au dus la acest rezultat de care sunt foarte mândru! De la 110 kg la 75 kg și direct pe scena Campionatului Național de culturism și fitness. Felicitări, bro! 🔥❤️ Dacă vrei și tu să începi o pregătire de concurs și vrei un antrenor implicat și 100% acolo pentru tine, te aștept cu un mesaj în privat!',
+                'name' => 'Sergiu',
+                'initials' => 'S',
+                'metric' => '07.2026–09.2026',
+                'metric_label' => 'transformare',
+                'quote' => 'Sergiu este unul dintre cei mai antrenați și pregătiți clienți ai mei. Cu toate că arăta foarte bine înainte și nu avea nevoie urgentă de un antrenor, a decis să apeleze la mine pentru ceva mai specific, pentru a-și maximiza progresul. Nu îmi place să pun transformări așa rapide, dar și eu am rămas uimit de transformarea lui, având în vedere că ne vedem aproape zilnic. Sergiu este dovada clară că oricine poate apela la cineva mai pregătit și că avem mereu ceva de învățat. Abia aștept să ajungem la scopul pe care și l-a propus.',
                 'program' => 'Relatare de la Radu Codoiu',
                 'source' => 'Radu Codoiu · antrenor',
                 'comparison_images' => [
                     [
                         'label' => 'Înainte',
-                        'image' => 'testimoniale/testimonial-04-before.jpeg',
-                        'alt' => 'Iernutan înainte de transformare, la 110 kg',
+                        'image' => 'testimoniale/testimonial-01-before.png',
+                        'alt' => 'Sergiu înainte de transformare, iulie 2026',
                         'show_label' => true,
                     ],
                     [
                         'label' => 'După',
-                        'image' => 'testimoniale/testimonial-04-after.jpeg',
-                        'alt' => 'Iernutan după transformare, la 75 kg',
+                        'image' => 'testimoniale/testimonial-01-after.png',
+                        'alt' => 'Sergiu după transformare, septembrie 2026',
                         'show_label' => true,
                     ],
                 ],
@@ -249,7 +266,6 @@
     @endphp
 
         <section id="testimoniale" class="testimonial-demo" aria-labelledby="testimoniale-titlu">
-            <div class="testimonial-demo__glow" aria-hidden="true"></div>
             <div class="testimonial-demo__inner">
                 <header class="testimonial-demo__header">
                     <div>
@@ -332,6 +348,32 @@
                     </div>
                 </div>
 
+                <p class="mt-8 text-center text-sm text-gray-400">Mai multe rezultate și activitate:</p>
+                <div class="testimonial-demo__social mt-3 flex flex-wrap items-center justify-center gap-3"
+                    data-testimonial-social aria-label="Urmărește activitatea lui Radu">
+                    <a href="https://www.facebook.com/radu.codoiu" target="_blank" rel="noopener noreferrer"
+                        aria-label="Facebook Radu Codoiu"
+                        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 text-sm font-semibold text-gray-300 transition-colors hover:border-orange-500/50 hover:text-white">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.instagram.com/codoiu" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram Radu Codoiu"
+                        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 text-sm font-semibold text-gray-300 transition-colors hover:border-orange-500/50 hover:text-white">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                            <circle cx="12" cy="12" r="5" />
+                            <circle cx="17.5" cy="6.5" r="1.5" />
+                        </svg>
+                        Instagram
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -339,8 +381,8 @@
     <section id="planuri" class="py-24 bg-gray-950">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-12">
-                <h2 class="text-4xl font-bold tracking-tight playfair mb-6">Alege-ți planul</h2>
-                <p class="text-gray-400 text-lg">Începe simplu și scalează când ești pregătit.</p>
+                <h2 class="text-4xl font-bold tracking-tight playfair mb-6">Cum vrei să începem?</h2>
+                <p class="text-gray-400 text-lg">Alege primul pas potrivit pentru tine. Nu este nevoie să ai totul decis.</p>
             </div>
             <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
                 <article class="p-8 bg-gray-800 rounded-3xl border border-gray-700 hover:border-orange-500 transition">
@@ -350,8 +392,15 @@
                         <li>O sesiune gratuită de încercare - 60 de minute</li>
                         <li>Ne vom concentra pe ceea ce ai nevoie</li>
                         <li>Hai să ne cunoaștem 💪</li>
-                    </ul><a href="#contact"
-                        class="block w-full px-8 py-3 bg-orange-600 text-white font-medium rounded-full hover:bg-orange-500 text-center">Alege</a>
+                    </ul>
+                    <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Radu! Aș vrea să programez sesiunea gratuită de 60 de minute din planul Start. Când ai disponibilitate?') }}"
+                        target="_blank" rel="noopener noreferrer"
+                        class="mt-3 inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-full border border-green-500/40 px-4 py-2.5 text-left text-gray-300 transition-colors hover:border-green-400 hover:text-green-300">
+                        <svg class="h-6 w-6 shrink-0 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                        <span class="font-semibold">Rezervă sesiunea gratuită</span>
+                    </a>
                 </article>
                 <article
                     class="p-8 bg-gray-800 rounded-3xl border border-orange-500/50 hover:border-orange-500 transition">
@@ -361,8 +410,15 @@
                         <li>5 antrenamente / săptămână</li>
                         <li>Planuri personalizate</li>
                         <li>Consult nutriție lunar</li>
-                    </ul><a href="#contact"
-                        class="block w-full px-8 py-3 bg-orange-600 text-white font-medium rounded-full hover:bg-orange-500 text-center">Alege</a>
+                    </ul>
+                    <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Radu! Mă interesează planul Standard și aș vrea să discutăm detaliile.') }}"
+                        target="_blank" rel="noopener noreferrer"
+                        class="mt-3 inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-full border border-green-500/40 px-4 py-2.5 text-left text-gray-300 transition-colors hover:border-green-400 hover:text-green-300">
+                        <svg class="h-6 w-6 shrink-0 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                        <span class="font-semibold">Întreabă despre Standard</span>
+                    </a>
                 </article>
                 <article class="p-8 bg-gray-800 rounded-3xl border border-gray-700 hover:border-orange-500 transition">
                     <div class="text-4xl font-bold text-orange-500 mb-2">Personalizat</div>
@@ -371,8 +427,15 @@
                         <li>Antrenamente nelimitate</li>
                         <li>1:1 cu antrenorul</li>
                         <li>Plan nutriție personalizat</li>
-                    </ul><a href="#contact"
-                        class="block w-full px-8 py-3 bg-orange-600 text-white font-medium rounded-full hover:bg-orange-500 text-center">Alege</a>
+                    </ul>
+                    <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Radu! Mă interesează un plan personalizat și aș vrea să aflu mai multe.') }}"
+                        target="_blank" rel="noopener noreferrer"
+                        class="mt-3 inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-full border border-green-500/40 px-4 py-2.5 text-left text-gray-300 transition-colors hover:border-green-400 hover:text-green-300">
+                        <svg class="h-6 w-6 shrink-0 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                        <span class="font-semibold">Cere detalii despre Personalizat</span>
+                    </a>
                 </article>
             </div>
         </div>
@@ -408,13 +471,12 @@
     </section>
 
     {{-- ═══════════════ CARUSEL MODERN ═══════════════ --}}
-    <section class="bg-gray-950 py-24" aria-labelledby="galerie-titlu">
+    <section id="galerie-radu" class="bg-gray-950 py-24" aria-labelledby="galerie-titlu">
         <div class="mx-auto max-w-6xl px-6">
             <header class="mb-12 space-y-3 text-center">
                 <p class="text-xs font-semibold uppercase tracking-[0.22em] text-orange-500">
                     Galerie
                 </p>
-
                 <h2 id="galerie-titlu"
                     class="mx-auto max-w-3xl text-2xl font-bold tracking-tight text-white playfair lg:text-3xl">
                     Înainte să fiu antrenor, am fost propriul meu client
@@ -444,77 +506,65 @@
                 <div class="swiper-pagination" aria-label="Carousel pagination"></div>
             </div>
         </div>
-        </div>
     </section>
 
-    {{-- <!-- {{-- ═══════════════ CONTACT ═══════════════ --}}
+    {{-- ═══════════════ CONTACT ═══════════════ --}}
     <section id="contact" class="py-24 bg-gray-950">
-        <div class="max-w-2xl mx-auto px-6">
-            <div>
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl font-bold tracking-tight playfair mb-4">Hai să începem</h2>
-                    <p class="text-gray-400">Scrie-mi și îți trimit un plan gratuit.</p>
-                </div>
-                <div class="mb-10 text-center">
-                    <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Coach Codoiu! Am văzut activitatea ta și aș dori să aflu mai multe detalii despre cum putem colabora. Când ai disponibilitate pentru o scurtă discuție?') }}"
-                        target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-3 rounded-full bg-green-600 px-7 py-4 font-semibold text-white shadow-lg shadow-green-900/20 transition-colors hover:bg-green-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                        </svg>
-                        Scrie-mi pe WhatsApp
+        <div class="mx-auto max-w-5xl px-6">
+            <div class="mb-10 text-center">
+                <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-orange-500">Contact</p>
+                <h2 class="text-4xl font-bold tracking-tight playfair">Hai să stabilim primul pas</h2>
+                <p class="mx-auto mt-4 max-w-2xl text-gray-400">Alege modul în care preferi să începi. Evaluarea este recomandată pentru direcție; WhatsApp-ul este cel mai rapid pentru o conversație directă.</p>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-[1.15fr_.85fr]">
+                <div class="rounded-3xl border border-orange-500/35 bg-gray-900 p-6 sm:p-8">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-orange-400">Recomandat</p>
+                    <h3 class="mt-3 text-2xl font-bold text-white">Începe cu evaluarea</h3>
+                    <p class="mt-3 max-w-xl text-sm leading-6 text-gray-400">10 întrebări scurte despre obiectiv, experiență și disponibilitate. Ajută la conturarea următorului pas.</p>
+                    <a href="{{ route('quiz') }}"
+                        class="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-orange-600 px-6 py-3 font-semibold text-white shadow-lg shadow-orange-900/20 transition-colors hover:bg-orange-500">
+                        Începe evaluarea gratuită
                     </a>
                 </div>
-                <form hidden class="max-w-md mx-auto space-y-4"
-                    onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-center text-orange-400 font-medium py-6\'>Mulțumesc! Te contactez curând.</p>';">
-                    <input type="text" placeholder="Numele tău" required
-                        class="w-full px-6 py-4 bg-gray-800 text-white rounded-xl text-sm border border-gray-700 focus:outline-none focus:border-orange-500 transition-colors">
-                    <input type="email" placeholder="exemplu@email.com" required
-                        class="w-full px-6 py-4 bg-gray-800 text-white rounded-xl text-sm border border-gray-700 focus:outline-none focus:border-orange-500 transition-colors">
-                    <button type="submit"
-                        class="w-full px-8 py-4 bg-orange-600 text-white font-medium rounded-full hover:bg-orange-500 transition-all duration-300">Trimite
-                        cererea</button>
-                </form>
+
+                <div class="rounded-3xl border border-green-500/25 bg-gray-900 p-6 sm:p-8">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-green-400">Conversație directă</p>
+                    <h3 class="mt-3 text-2xl font-bold text-white">Scrie-mi pe WhatsApp</h3>
+                    <p class="mt-3 text-sm leading-6 text-gray-400">Întreabă despre o sesiune, un plan sau despre cum putem colabora.</p>
+                    <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Radu! Am văzut site-ul tău și aș vrea să discutăm despre antrenamente. Cum putem începe?') }}"
+                        target="_blank" rel="noopener noreferrer"
+                        class="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-green-500/50 px-5 py-3 font-semibold text-green-300 transition-colors hover:border-green-400 hover:bg-green-950/30 hover:text-green-200">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                        Deschide WhatsApp
+                    </a>
+                </div>
             </div>
-            <div class=" flex items-center justify-center gap-6 mt-10">
-                <!-- Buton Apel Telefonic Direct (Adăugat la începutul listei pentru vizibilitate maximă) -->
-                <a href="tel:+40742604057" aria-label="Sunați acum"
-                    class="w-12 h-12 rounded-full bg-amber-600/20 border border-amber-500/30 flex items-center justify-center text-amber-400 hover:bg-amber-600 hover:text-white transition-all duration-300 shadow-lg shadow-amber-500/5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path
-                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+
+            <div class="mt-5 grid grid-cols-1 gap-3 text-sm text-gray-300 sm:grid-cols-2">
+                <a href="tel:+40742604057"
+                    class="flex items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 transition-colors hover:border-orange-500/50 hover:text-white">
+                    <svg class="h-5 w-5 shrink-0 text-orange-400" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
+                    <span><span class="block text-xs text-gray-500">Telefon</span><span class="font-semibold text-white">0742 604 057</span></span>
                 </a>
-                <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Coach Codoiu! Am văzut activitatea ta și aș dori să aflu mai multe detalii despre cum putem colabora. Când ai disponibilitate pentru o scurtă discuție?') }}"
-                    target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
-                    class="w-12 h-12 rounded-full bg-green-600/20 border border-green-500/30 flex items-center justify-center text-green-400 hover:bg-green-600 hover:text-white transition-all duration-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <a href="https://www.google.com/maps/dir/?api=1&destination=18GYM%2C%20Strada%20Taberei%204%2C%20400512%20Cluj-Napoca"
+                    target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 transition-colors hover:border-orange-500/50 hover:text-white">
+                    <svg class="h-5 w-5 shrink-0 text-orange-400" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
                     </svg>
+                    <span><span class="block text-xs text-gray-500">Locație</span><span class="font-semibold text-white">18GYM · Strada Taberei 4</span></span>
                 </a>
-                <a href="https://www.facebook.com/radu.codoiu" aria-label="Facebook"
-                    class="w-12 h-12 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 hover:bg-blue-600 hover:text-white transition-all duration-300"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                    </svg></a>
-                <a href="https://www.instagram.com/codoiu" aria-label="Instagram"
-                    class="w-12 h-12 rounded-full bg-pink-600/20 border border-pink-500/30 flex items-center justify-center text-pink-400 hover:bg-pink-600 hover:text-white transition-all duration-300"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                        <circle cx="12" cy="12" r="5" />
-                        <circle cx="17.5" cy="6.5" r="1.5" />
-                    </svg></a>
             </div>
+            <p class="mt-4 text-center text-sm text-gray-500">Antrenamente în sală sau online.</p>
         </div>
     </section>
 

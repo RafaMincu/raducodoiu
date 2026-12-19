@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const stepCount = form.querySelector('[data-step-count]');
   const progressTrack = form.querySelector('[data-progress-track]');
   const progressBar = form.querySelector('[data-progress-bar]');
+  const progressMeta = form.querySelector('[data-progress-meta]');
   const kicker = form.querySelector('[data-question-kicker]');
   const title = form.querySelector('[data-question-title]');
   const description = form.querySelector('[data-question-description]');
@@ -72,10 +73,10 @@ document.addEventListener('DOMContentLoaded', function () {
       title: 'Ce schimbare vrei să obții?',
       description: 'Alege ce contează cel mai mult pentru tine acum.',
       options: [
-        ['weight_loss', 'Să slăbesc și să mă definesc', 'target'],
-        ['muscle_gain', 'Să pun masă musculară', 'dumbbell'],
-        ['strength', 'Să devin mai puternic(ă)', 'activity'],
-        ['energy', 'Să am mai multă energie și mobilitate', 'flame']
+        ['weight_loss', 'Slăbire și definire', 'target'],
+        ['strength', 'Forță și energie', 'activity'],
+        ['muscle_gain', 'Masă musculară', 'dumbbell'],
+        ['energy', 'Mobilitate și sănătate', 'flame']
       ]
     },
     {
@@ -222,15 +223,21 @@ document.addEventListener('DOMContentLoaded', function () {
     panel.hidden = false;
     leadPanel.hidden = true;
     successPanel.hidden = true;
+    const isHeroFirstStep = currentStep === 0;
+    panel.classList.toggle('quiz-panel--hero-first', isHeroFirstStep);
+    progressMeta.hidden = isHeroFirstStep;
+    kicker.hidden = isHeroFirstStep;
+    description.hidden = isHeroFirstStep;
     setProgress(currentStep);
     kicker.textContent = question.kicker;
-    title.textContent = question.title;
+    title.textContent = isHeroFirstStep ? 'Care este obiectivul tău?' : question.title;
     description.textContent = question.description;
     optionsContainer.replaceChildren();
     optionsContainer.classList.toggle('quiz-options--rating', Boolean(question.rating));
     profileFields.hidden = !question.profile;
     continueButton.hidden = !question.profile;
     backButton.hidden = currentStep === 0;
+    form.querySelector('.quiz-navigation').hidden = isHeroFirstStep;
     status.textContent = question.profile
       ? 'Completează vârsta pentru a continua.'
       : 'Alege o variantă pentru a continua.';

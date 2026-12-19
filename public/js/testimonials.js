@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const previousButton = section.querySelector('[data-testimonial-prev]');
     const nextButton = section.querySelector('[data-testimonial-next]');
     const progress = section.querySelector('[data-testimonial-progress]');
+    const socialLinks = section.querySelector('[data-testimonial-social]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let visibleCardsCount = 1;
@@ -44,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         previousButton.disabled = currentIndex <= 0;
         nextButton.disabled = currentIndex >= maxIndex || total === 0;
+        socialLinks?.classList.toggle('is-highlighted', maxIndex > 0 && currentIndex >= maxIndex);
 
         cards.forEach(function (card, index) {
             card.classList.toggle('is-current', index === currentIndex);

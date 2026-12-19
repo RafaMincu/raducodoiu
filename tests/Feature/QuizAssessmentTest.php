@@ -52,9 +52,16 @@ class QuizAssessmentTest extends TestCase
             ->assertSee('Radu Codoiu · antrenor')
             ->assertSee('Citește povestea completă')
             ->assertSee('Preț comunicat la cerere')
-            ->assertSee('Planuri progresive')
-            ->assertDontSee('Planuri progressive')
+            ->assertSee('Progres controlat')
+            ->assertSee('Antrenament și alimentație susținute')
+            ->assertSee('Mobilitate, echilibru')
+            ->assertSee('Cum vrei să începem?')
+            ->assertSee('Începe evaluarea gratuită')
             ->assertSee('Scrie-mi pe WhatsApp')
+            ->assertSee('Deschide WhatsApp')
+            ->assertSee('Rezervă sesiunea gratuită')
+            ->assertSee('Întreabă despre Standard')
+            ->assertSee('Cere detalii despre Personalizat')
             ->assertSee('href="https://wa.me/40742604057?text=', false)
             ->assertSee('data-card-count="4"', false)
             ->assertSee('data-has-overflow="false"', false)
@@ -69,7 +76,7 @@ class QuizAssessmentTest extends TestCase
             substr_count($home->getContent(), 'loading="eager" decoding="async"')
         );
         $this->assertSame(
-            2,
+            4,
             substr_count($home->getContent(), 'href="https://wa.me/40742604057?text=')
         );
 

@@ -13,7 +13,11 @@
 
         <main class="quiz-main">
             <section class="quiz-panel" data-quiz-panel aria-labelledby="quiz-question">
-                <div class="quiz-progress-meta">
+                <div class="quiz-card-top">
+                    <img src="{{ asset('imagini/logo_rc.svg') }}" alt="" aria-hidden="true" width="30" height="30">
+                    <span>Evaluare gratuită</span>
+                </div>
+                <div class="quiz-progress-meta" data-progress-meta>
                     <span>Evaluare personalizată</span>
                     <span data-step-count>Pasul 1 din 10</span>
                 </div>
@@ -67,6 +71,14 @@
                                 </label>
                             </div>
                         </fieldset>
+                    </div>
+                    <div class="quiz-response-time">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <span>Răspuns în 24h</span>
                     </div>
                 </div>
 
