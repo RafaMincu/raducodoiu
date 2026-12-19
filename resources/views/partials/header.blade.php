@@ -2,7 +2,7 @@
     $homeUrl = route('home');
 @endphp
 
-<header id="site-header" class="site-header" data-turbo-permanent>
+<header id="site-header" class="site-header">
     <div class="site-header__inner">
         <div class="site-header__brand-block">
             <div id="site-header-brand-player" class="site-header__brand-row" data-turbo-permanent>
