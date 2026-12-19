@@ -22,9 +22,6 @@ function initializeFitnessQuiz() {
   const backButton = form.querySelector('[data-quiz-back]');
   const continueButton = form.querySelector('[data-quiz-continue]');
   const status = form.querySelector('[data-quiz-status]');
-  const resultDescription = form.querySelector('[data-result-description]');
-  const resultSummary = form.querySelector('[data-result-summary]');
-  const resultBackButton = form.querySelector('[data-result-back]');
   const submitButton = form.querySelector('[data-submit-button]');
   const formMessage = form.querySelector('[data-form-message]');
   const successMessage = form.querySelector('[data-success-message]');
@@ -211,6 +208,7 @@ function initializeFitnessQuiz() {
   const progressStorageKey = 'raducodoiu:fitness-quiz-progress:v1';
   let currentStep = 0;
   let answers = {};
+  let quizStage = 'question';
   let advanceTimeout;
   let isSubmitting = false;
   let storageWarningShown = false;
@@ -287,7 +285,10 @@ function initializeFitnessQuiz() {
     return {
       currentStep: savedProgress.currentStep,
       answers: restoredAnswers,
-      profile: profile
+      profile: profile,
+      stage: savedProgress.stage === 'lead'
+        ? 'lead'
+        : 'question'
     };
   }
 
@@ -307,6 +308,7 @@ function initializeFitnessQuiz() {
         version: 1,
         currentStep: currentStep,
         answers: answers,
+        stage: quizStage,
         profile: readProfileValues()
       }));
       storageWarningShown = false;
@@ -337,6 +339,7 @@ function initializeFitnessQuiz() {
   if (savedProgress) {
     currentStep = savedProgress.currentStep;
     answers = savedProgress.answers;
+    quizStage = savedProgress.stage;
     restoreProfileValues(savedProgress.profile);
   }
 
@@ -353,7 +356,7 @@ function initializeFitnessQuiz() {
 
   function setProgress(step) {
     const value = step + 1;
-    stepCount.textContent = `Pasul ${value} din ${questions.length}`;
+    stepCount.textContent = `${value}/${questions.length}`;
     progressBar.style.width = `${(value / questions.length) * 100}%`;
     progressTrack.setAttribute('aria-valuenow', String(value));
   }
@@ -366,7 +369,7 @@ function initializeFitnessQuiz() {
     successPanel.hidden = true;
     const isHeroFirstStep = currentStep === 0;
     panel.classList.toggle('quiz-panel--hero-first', isHeroFirstStep);
-    progressMeta.hidden = isHeroFirstStep;
+    progressMeta.hidden = false;
     kicker.hidden = isHeroFirstStep;
     description.hidden = isHeroFirstStep;
     setProgress(currentStep);
@@ -411,18 +414,12 @@ function initializeFitnessQuiz() {
 
   function renderLead() {
     window.clearTimeout(advanceTimeout);
+    quizStage = 'lead';
     panel.hidden = true;
     leadPanel.hidden = false;
     successPanel.hidden = true;
-    resultDescription.textContent = recommendations[answers.goal] || recommendations.energy;
-    resultSummary.textContent = [
-      `Obiectiv: ${questions[0].options.find((option) => option[0] === answers.goal)?.[1] || ''}`,
-      `Format: ${questions[3].options.find((option) => option[0] === answers.location)?.[1] || ''}`,
-      `Disponibilitate: ${questions[7].options.find((option) => option[0] === answers.availability)?.[1] || ''}`
-    ].join(' · ');
+    saveProgress();
     if (formMessage) formMessage.hidden = true;
-    const firstContactField = leadPanel.querySelector('input[name="name"]');
-    (firstContactField || resultBackButton).focus({ preventScroll: true });
   }
 
   function advance() {
@@ -479,12 +476,6 @@ function initializeFitnessQuiz() {
     advance();
   });
 
-  resultBackButton.addEventListener('click', function () {
-    currentStep = questions.length - 1;
-    saveProgress();
-    renderQuestion();
-  });
-
   if (submitButton) {
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
@@ -533,12 +524,16 @@ function initializeFitnessQuiz() {
       } finally {
         isSubmitting = false;
         submitButton.disabled = false;
-        submitButton.innerHTML = 'Trimite evaluarea <span aria-hidden="true">→</span>';
+        submitButton.innerHTML = 'Trimite răspunsurile <span aria-hidden="true">→</span>';
       }
     });
   }
 
-  renderQuestion();
+  if (savedProgress && quizStage === 'lead') {
+    renderLead();
+  } else {
+    renderQuestion();
+  }
   if (savedProgress || hasInitialGoal) {
     saveProgress();
     if (savedProgress) status.textContent = 'Progresul tău anterior a fost restaurat.';

@@ -82,7 +82,7 @@ class QuizAssessmentTest extends TestCase
 
         $this->get(route('quiz'))
             ->assertOk()
-            ->assertSee('Pasul 1 din 10')
+            ->assertSee('1/10')
             ->assertSee(route('legal.privacy'))
             ->assertSee(route('legal.terms'))
             ->assertSee(route('legal.cookies'))
@@ -91,7 +91,11 @@ class QuizAssessmentTest extends TestCase
             ->assertSee('Prefer să nu spun')
             ->assertSee('name="sex" value="prefer_not_to_say"', false)
             ->assertDontSee('<select name="sex"', false)
-            ->assertSee('prenumele meu');
+            ->assertSee('Sunt de acord ca datele mele să fie folosite pentru evaluare')
+            ->assertSee('Apasă butonul de mai jos')
+            ->assertSee('Numele tău')
+            ->assertSee('name="phone"', false)
+            ->assertDontSee('Revizuiește răspunsurile');
 
         $this->get(route('legal.privacy'))
             ->assertOk()
@@ -107,7 +111,7 @@ class QuizAssessmentTest extends TestCase
 
         $this->postJson(route('quiz.store'), $this->validPayload())
             ->assertCreated()
-            ->assertJsonPath('message', 'Mulțumesc! Evaluarea ta a fost trimisă și te voi contacta în curând.');
+            ->assertJsonPath('message', 'Mulțumesc! Răspunsurile tale au fost trimise. Te voi contacta după analiza evaluării.');
 
         $this->assertDatabaseCount('quiz_leads', 1);
         $storedName = DB::table('quiz_leads')->value('name');

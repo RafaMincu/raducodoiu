@@ -3,19 +3,27 @@
         @csrf
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
 
+        <header class="quiz-topbar">
+            <a class="quiz-brand" href="{{ route('home') }}" aria-label="RaduCodoiu, pagina principală">
+                <img src="{{ asset('imagini/logo_rc.svg') }}" width="34" height="34" alt="">
+                <span>Radu<span>Codoiu</span></span>
+            </a>
+        </header>
+
         <main class="quiz-main">
             <section class="quiz-panel" data-quiz-panel aria-labelledby="quiz-question">
                 <div class="quiz-card-top">
                     <img src="{{ asset('imagini/logo_rc.svg') }}" alt="" aria-hidden="true" width="30" height="30">
                     <span>Evaluare gratuită</span>
                 </div>
-                <div class="quiz-progress-meta" data-progress-meta>
-                    <span>Evaluare personalizată</span>
-                    <span data-step-count>Pasul 1 din 10</span>
-                </div>
-                <div class="quiz-progress-track" role="progressbar" aria-label="Progresul evaluării"
-                    aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" data-progress-track>
-                    <span data-progress-bar></span>
+                <div class="quiz-progress-row">
+                    <div class="quiz-progress-track" role="progressbar" aria-label="Progresul evaluării"
+                        aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" data-progress-track>
+                        <span data-progress-bar></span>
+                    </div>
+                    <div class="quiz-progress-meta" data-progress-meta>
+                        <span data-step-count>1/10</span>
+                    </div>
                 </div>
 
                 <div class="quiz-question-content">
@@ -75,7 +83,7 @@
                 </div>
 
                 <div class="quiz-navigation">
-                    <button class="quiz-back" type="button" data-quiz-back hidden><span aria-hidden="true">←</span> Înapoi</button>
+                    <button class="quiz-back" type="button" data-quiz-back hidden aria-label="Înapoi la întrebarea anterioară" title="Înapoi la întrebarea anterioară"><span aria-hidden="true">←</span></button>
                     <p class="quiz-status" role="status" aria-live="polite" data-quiz-status>Alege o variantă pentru a continua.</p>
                     <button class="quiz-continue" type="button" data-quiz-continue hidden>Continuă <span aria-hidden="true">→</span></button>
                 </div>
@@ -85,11 +93,8 @@
                 <div class="quiz-complete-mark" aria-hidden="true">✓</div>
                 <p class="quiz-kicker">Evaluare completă</p>
                 <h1 id="quiz-result-title" class="quiz-question">Ai deja o direcție de pornire.</h1>
-                <p class="quiz-description" data-result-description></p>
-                <div class="quiz-result-summary" data-result-summary></div>
+                <p class="quiz-lead-intro">Apasă butonul de mai jos; voi analiza răspunsurile tale și îți voi trimite evaluarea personalizată.</p>
                 @if ($canSubmitLead)
-                    <p class="quiz-lead-intro">Lasă-mi datele tale dacă vrei să discutăm răspunsurile și următorii pași.</p>
-
                     <div class="quiz-contact-fields">
                         <label class="quiz-field">
                             <span>Numele tău</span>
@@ -97,29 +102,27 @@
                         </label>
                         <label class="quiz-field">
                             <span>Număr de telefon</span>
-                            <input type="tel" name="phone" minlength="7" maxlength="25" required autocomplete="tel" inputmode="tel" placeholder="+40 7xx xxx xxx">
+                            <input type="tel" name="phone" minlength="7" maxlength="25" required autocomplete="tel" inputmode="tel" placeholder="7xx xxx xxx">
                         </label>
                     </div>
 
                     <label class="quiz-consent">
                         <input type="checkbox" name="consent" value="1" required>
-                        <span>Îmi dau consimțământul explicit ca răspunsurile și datele mele (inclusiv vârsta și, dacă le completez, înălțimea, greutatea și sexul) să fie prelucrate numai pentru evaluare și contact. Înțeleg că administratorul primește pe Telegram prenumele meu și un buton către evaluarea din panoul securizat, fără telefon sau răspunsurile mele. Am citit <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener">Politica de confidențialitate</a>, <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener">Termenii</a> și <a href="{{ route('legal.cookies') }}" target="_blank" rel="noopener">Politica de cookies</a>.</span>
+                        <span>Sunt de acord ca datele mele să fie folosite pentru evaluare și pentru a fi contactat. Am citit <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener">Politica de confidențialitate</a>, <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener">Termenii</a> și <a href="{{ route('legal.cookies') }}" target="_blank" rel="noopener">Politica de cookies</a>.</span>
                     </label>
 
                     <p class="quiz-form-message" data-form-message role="alert" hidden></p>
-                    <button class="quiz-submit" type="submit" data-submit-button>Trimite evaluarea <span aria-hidden="true">→</span></button>
-                    <p class="quiz-privacy-note">Răspunsurile complete și numărul de telefon sunt păstrate securizat pe site și nu sunt trimise către WhatsApp sau Telegram. Administratorul primește pe Telegram prenumele tău și un buton către evaluarea din panoul securizat. Răspunsurile se șterg automat după 6 luni.</p>
+                    <button class="quiz-submit" type="submit" data-submit-button>Trimite răspunsurile <span aria-hidden="true">→</span></button>
                 @else
                     <p class="quiz-lead-intro">Evaluarea este gata. Pentru a discuta recomandarea, mă poți suna direct.</p>
                     <a class="quiz-submit quiz-home-link" href="tel:+40742604057">Sună la 0742 604 057 <span aria-hidden="true">→</span></a>
                 @endif
-                <button class="quiz-back quiz-result-back" type="button" data-result-back><span aria-hidden="true">←</span> Revizuiește răspunsurile</button>
             </section>
 
             <section class="quiz-panel quiz-success-panel" data-success-panel hidden aria-labelledby="quiz-success-title">
                 <div class="quiz-complete-mark" aria-hidden="true">✓</div>
-                <p class="quiz-kicker">Cerere înregistrată</p>
-                <h1 id="quiz-success-title" class="quiz-question">Mulțumesc pentru încredere.</h1>
+                <p class="quiz-kicker">Cerere trimisă</p>
+                <h1 id="quiz-success-title" class="quiz-question">Mulțumesc pentru răspunsuri.</h1>
                 <p class="quiz-description" data-success-message></p>
                 <a class="quiz-submit quiz-home-link" href="{{ route('home') }}">Înapoi la site <span aria-hidden="true">→</span></a>
             </section>
