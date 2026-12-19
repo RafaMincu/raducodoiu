@@ -16,8 +16,9 @@ FROM php:8.3-cli-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        libicu-dev libzip-dev libonig-dev \
+        $PHPIZE_DEPS libicu-dev libzip-dev libonig-dev \
     && docker-php-ext-install -j"$(nproc)" intl mbstring pdo_mysql pcntl zip opcache \
+    && apt-get purge -y --auto-remove $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -29,6 +30,8 @@ COPY . .
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint
 RUN chmod +x /usr/local/bin/docker-entrypoint \
     && chown -R www-data:www-data /app/storage /app/bootstrap/cache
+
+RUN php artisan package:discover --ansi
 
 USER www-data
 

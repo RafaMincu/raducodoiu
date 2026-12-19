@@ -8,7 +8,7 @@ locality:
   - fr-roub1
 env:
   DB_CONNECTION: mysql
-  MISE_VERSION: "2026.11.0"
+  MISE_VERSION: "v2026.11.0"
 capabilities:
   database:
     engine: mysql
