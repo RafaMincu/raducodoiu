@@ -198,17 +198,148 @@ document.addEventListener('DOMContentLoaded', function () {
     hiddenAnswers[question.key] = input;
   });
 
+  const progressStorageKey = 'raducodoiu:fitness-quiz-progress:v1';
   let currentStep = 0;
   let answers = {};
   let advanceTimeout;
   let isSubmitting = false;
+  let storageWarningShown = false;
+
+  function removeSavedProgress() {
+    try {
+      window.sessionStorage.removeItem(progressStorageKey);
+    } catch (error) {
+      console.warn('Quiz progress could not be cleared from this tab.', error);
+    }
+  }
+
+  function loadSavedProgress() {
+    let serializedProgress;
+
+    try {
+      serializedProgress = window.sessionStorage.getItem(progressStorageKey);
+    } catch (error) {
+      console.warn('Quiz progress could not be read from this tab.', error);
+      return null;
+    }
+
+    if (!serializedProgress) return null;
+
+    let savedProgress;
+    try {
+      savedProgress = JSON.parse(serializedProgress);
+    } catch (error) {
+      console.warn('Saved quiz progress is invalid and will be ignored.', error);
+      removeSavedProgress();
+      return null;
+    }
+
+    if (
+      !savedProgress ||
+      savedProgress.version !== 1 ||
+      !Number.isInteger(savedProgress.currentStep) ||
+      savedProgress.currentStep < 0 ||
+      savedProgress.currentStep >= questions.length ||
+      !savedProgress.answers ||
+      typeof savedProgress.answers !== 'object' ||
+      Array.isArray(savedProgress.answers)
+    ) {
+      console.warn('Saved quiz progress is invalid and will be ignored.');
+      removeSavedProgress();
+      return null;
+    }
+
+    const restoredAnswers = {};
+    questions.forEach(function (question) {
+      const value = savedProgress.answers[question.key];
+      if (question.options && question.options.some((option) => option[0] === value)) {
+        restoredAnswers[question.key] = value;
+      }
+    });
+
+    const savedProfile = savedProgress.profile && typeof savedProgress.profile === 'object'
+      ? savedProgress.profile
+      : {};
+    const profile = {};
+    ['age', 'height_cm', 'weight_kg'].forEach(function (name) {
+      if (typeof savedProfile[name] === 'string') profile[name] = savedProfile[name];
+    });
+
+    const selectedSex = profileFields.querySelector('input[name="sex"]:checked');
+    const sexChoices = Array.from(profileFields.querySelectorAll('input[name="sex"]'))
+      .map((input) => input.value);
+    if (typeof savedProfile.sex === 'string' && sexChoices.includes(savedProfile.sex)) {
+      profile.sex = savedProfile.sex;
+    } else if (selectedSex) {
+      profile.sex = selectedSex.value;
+    }
+
+    return {
+      currentStep: savedProgress.currentStep,
+      answers: restoredAnswers,
+      profile: profile
+    };
+  }
+
+  function readProfileValues() {
+    const profile = {};
+    ['age', 'height_cm', 'weight_kg'].forEach(function (name) {
+      profile[name] = profileFields.querySelector(`[name="${name}"]`).value;
+    });
+    const selectedSex = profileFields.querySelector('input[name="sex"]:checked');
+    profile.sex = selectedSex ? selectedSex.value : '';
+    return profile;
+  }
+
+  function saveProgress() {
+    try {
+      window.sessionStorage.setItem(progressStorageKey, JSON.stringify({
+        version: 1,
+        currentStep: currentStep,
+        answers: answers,
+        profile: readProfileValues()
+      }));
+      storageWarningShown = false;
+    } catch (error) {
+      console.warn('Quiz progress could not be saved in this tab.', error);
+      if (!storageWarningShown) {
+        status.textContent = 'Salvarea progresului nu este disponibilă în acest tab.';
+        storageWarningShown = true;
+      }
+    }
+  }
+
+  function restoreProfileValues(profile) {
+    ['age', 'height_cm', 'weight_kg'].forEach(function (name) {
+      if (typeof profile[name] === 'string') {
+        profileFields.querySelector(`[name="${name}"]`).value = profile[name];
+      }
+    });
+
+    if (profile.sex) {
+      profileFields.querySelectorAll('input[name="sex"]').forEach(function (input) {
+        input.checked = input.value === profile.sex;
+      });
+    }
+  }
+
+  const savedProgress = loadSavedProgress();
+  if (savedProgress) {
+    currentStep = savedProgress.currentStep;
+    answers = savedProgress.answers;
+    restoreProfileValues(savedProgress.profile);
+  }
 
   const initialGoal = new URLSearchParams(window.location.search).get('goal');
-  if (questions[0].options.some((option) => option[0] === initialGoal)) {
+  const hasInitialGoal = questions[0].options.some((option) => option[0] === initialGoal);
+  if (hasInitialGoal) {
     answers.goal = initialGoal;
-    hiddenAnswers.goal.value = initialGoal;
-    currentStep = 1;
+    currentStep = Math.max(currentStep, 1);
   }
+
+  Object.keys(hiddenAnswers).forEach(function (key) {
+    hiddenAnswers[key].value = answers[key] || '';
+  });
 
   function setProgress(step) {
     const value = step + 1;
@@ -292,6 +423,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     currentStep += 1;
+    saveProgress();
     renderQuestion();
   }
 
@@ -308,6 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
       button.setAttribute('aria-pressed', String(selected));
     });
     status.textContent = 'Răspuns selectat';
+    saveProgress();
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     advanceTimeout = window.setTimeout(advance, reducedMotion ? 0 : 160);
@@ -316,8 +449,12 @@ document.addEventListener('DOMContentLoaded', function () {
   backButton.addEventListener('click', function () {
     window.clearTimeout(advanceTimeout);
     currentStep = Math.max(0, currentStep - 1);
+    saveProgress();
     renderQuestion();
   });
+
+  profileFields.addEventListener('input', saveProgress);
+  profileFields.addEventListener('change', saveProgress);
 
   continueButton.addEventListener('click', function () {
     const profileInputs = profileFields.querySelectorAll('input, select');
@@ -334,6 +471,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   resultBackButton.addEventListener('click', function () {
     currentStep = questions.length - 1;
+    saveProgress();
     renderQuestion();
   });
 
@@ -371,6 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         successMessage.textContent = result.message;
+        removeSavedProgress();
         form.reset();
         panel.hidden = true;
         leadPanel.hidden = true;
@@ -390,4 +529,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   renderQuestion();
+  if (savedProgress || hasInitialGoal) {
+    saveProgress();
+    if (savedProgress) status.textContent = 'Progresul tău anterior a fost restaurat.';
+  }
 });

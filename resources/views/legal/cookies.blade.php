@@ -11,7 +11,7 @@
             </section>
             <section>
                 <h2 class="text-xl font-semibold text-white">Stocare în browser</h2>
-                <p class="mt-3">Playerul audio de pe pagina principală folosește stocarea locală a browserului pentru a ține minte preferința de redare și poziția melodiei. Răspunsurile evaluării nu sunt salvate în cookie-uri sau în stocarea locală a browserului.</p>
+                <p class="mt-3">Playerul audio de pe pagina principală folosește stocarea locală a browserului pentru a ține minte preferința de redare și poziția melodiei. Evaluarea păstrează temporar răspunsurile și câmpurile de profil în sesiunea tabului curent, ca să poți reveni la progres; draftul se șterge după trimiterea reușită sau la încheierea sesiunii tabului. Numele, telefonul și consimțământul nu sunt salvate în draft. Acesta nu folosește cookie-uri sau stocare persistentă în browser.</p>
             </section>
             <section>
                 <h2 class="text-xl font-semibold text-white">Resurse externe</h2>
