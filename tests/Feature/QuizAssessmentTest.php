@@ -111,7 +111,7 @@ class QuizAssessmentTest extends TestCase
 
         $this->postJson(route('quiz.store'), $this->validPayload())
             ->assertCreated()
-            ->assertJsonPath('message', 'Mulțumesc! Răspunsurile tale au fost trimise. Te voi contacta după analiza evaluării.');
+            ->assertJsonPath('message', 'Răspunsurile tale au fost trimise. Te voi contacta după analiza evaluării.');
 
         $this->assertDatabaseCount('quiz_leads', 1);
         $storedName = DB::table('quiz_leads')->value('name');

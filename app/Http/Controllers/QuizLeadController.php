@@ -66,7 +66,7 @@ class QuizLeadController extends Controller
         }
 
         return response()->json([
-            'message' => 'Mulțumesc! Răspunsurile tale au fost trimise. Te voi contacta după analiza evaluării.',
+            'message' => 'Răspunsurile tale au fost trimise. Te voi contacta după analiza evaluării.',
             'id' => $lead->id,
         ], 201);
     }
