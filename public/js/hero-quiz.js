@@ -1,9 +1,14 @@
-document.addEventListener('DOMContentLoaded', function () {
+(() => {
+const initializedHeroParallax = document.documentElement.__heroParallaxElements ||
+  (document.documentElement.__heroParallaxElements = new WeakSet());
+
+function initializeHeroParallax() {
   const hero = document.querySelector('[data-hero-parallax]');
-  const quiz = document.querySelector('[data-hero-quiz]');
 
   if (hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !initializedHeroParallax.has(hero)) {
+    initializedHeroParallax.add(hero);
     const scene = hero.querySelector('.fitness-hero__grid');
     const maxShift = 5;
 
@@ -25,23 +30,38 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
   }
+}
 
-  if (!quiz) return;
+function handleHeroQuizClick(event) {
+  if (!(event.target instanceof Element)) return;
 
-  const options = quiz.querySelector('[data-hero-quiz-options]');
+  const option = event.target.closest('[data-hero-quiz-options] [data-goal]');
+  if (!option) return;
 
-  options.addEventListener('click', function (event) {
-    const option = event.target.closest('[data-goal]');
-    if (!option || !options.contains(option)) return;
+  const options = option.closest('[data-hero-quiz-options]');
+  const quiz = option.closest('[data-hero-quiz]');
+  if (!options || !quiz) return;
 
-    options.querySelectorAll('[data-goal]').forEach(function (button) {
-      const selected = button === option;
-      button.classList.toggle('is-selected', selected);
-      button.setAttribute('aria-pressed', String(selected));
-    });
-
-    const destination = new URL(quiz.dataset.quizUrl, window.location.href);
-    destination.searchParams.set('goal', option.dataset.goal);
-    window.location.assign(destination.toString());
+  options.querySelectorAll('[data-goal]').forEach(function (button) {
+    const selected = button === option;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
-});
+
+  const destination = new URL(quiz.dataset.quizUrl, window.location.href);
+  destination.searchParams.set('goal', option.dataset.goal);
+  window.Turbo.visit(destination.toString());
+}
+
+if (document.documentElement.dataset.heroQuizClickInitialized !== 'true') {
+  document.documentElement.dataset.heroQuizClickInitialized = 'true';
+  document.addEventListener('click', handleHeroQuizClick);
+}
+
+if (document.documentElement.dataset.heroParallaxInitialized !== 'true') {
+  document.documentElement.dataset.heroParallaxInitialized = 'true';
+  document.addEventListener('DOMContentLoaded', initializeHeroParallax);
+  document.addEventListener('turbo:load', initializeHeroParallax);
+}
+initializeHeroParallax();
+})();

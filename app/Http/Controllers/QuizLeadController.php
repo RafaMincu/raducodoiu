@@ -71,10 +71,8 @@ class QuizLeadController extends Controller
         ], 201);
     }
 
-    public function index(Request $request): View
+    public function index(): View
     {
-        $this->authorizeAdmin($request);
-
         $this->deleteExpiredLeads();
 
         return view('admin.quiz-leads', [
@@ -82,9 +80,8 @@ class QuizLeadController extends Controller
         ]);
     }
 
-    public function dashboard(Request $request): View
+    public function dashboard(): View
     {
-        $this->authorizeAdmin($request);
         $this->deleteExpiredLeads();
 
         return view('admin.dashboard', [
@@ -96,10 +93,8 @@ class QuizLeadController extends Controller
         ]);
     }
 
-    public function toggleContacted(Request $request, QuizLead $quizLead): RedirectResponse
+    public function toggleContacted(QuizLead $quizLead): RedirectResponse
     {
-        $this->authorizeAdmin($request);
-
         $wasContacted = $quizLead->contacted_at !== null;
         $quizLead->contacted_at = $wasContacted ? null : now();
         $quizLead->save();
@@ -111,9 +106,8 @@ class QuizLeadController extends Controller
         return back()->with('status', $status);
     }
 
-    public function destroy(Request $request, QuizLead $quizLead): RedirectResponse
+    public function destroy(QuizLead $quizLead): RedirectResponse
     {
-        $this->authorizeAdmin($request);
         $quizLead->delete();
 
         return to_route('quiz-leads.index')->with('status', 'Evaluarea a fost ștearsă.');
@@ -122,18 +116,5 @@ class QuizLeadController extends Controller
     private function deleteExpiredLeads(): void
     {
         QuizLead::query()->where('delete_after', '<=', now())->delete();
-    }
-
-    private function authorizeAdmin(Request $request): void
-    {
-        $adminEmail = config('quiz.admin_email');
-        $user = $request->user();
-
-        abort_unless(
-            $adminEmail
-                && $user
-                && hash_equals(mb_strtolower($adminEmail), mb_strtolower($user->email)),
-            403
-        );
     }
 }

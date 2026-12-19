@@ -97,24 +97,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Oswald:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
   @vite(['resources/css/app.css', 'resources/js/app.js'])
+  <script src="{{ asset('js/hero-quiz.js') }}?v={{ filemtime(public_path('js/hero-quiz.js')) }}" defer></script>
+  <script src="{{ asset('js/fitness-quiz.js') }}?v={{ filemtime(public_path('js/fitness-quiz.js')) }}" defer></script>
+  <script src="{{ asset('js/audio.js') }}" defer></script>
   @stack('styles')
   <style>
-    .audio-seek {
-      appearance: none;
-      height: 4px;
-      border-radius: 9999px;
-      background: linear-gradient(to right, #FF5A1F 0%, #FF5A1F var(--audio-progress, 0%), rgba(255, 255, 255, 0.22) var(--audio-progress, 0%), rgba(255, 255, 255, 0.22) 100%);
-      cursor: pointer;
-    }
-
-    .audio-seek:disabled { cursor: not-allowed; opacity: 0.5; }
-    .audio-seek::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border: 0; border-radius: 50%; background: #FF5A1F; }
-    .audio-seek::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #FF5A1F; }
-
     input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active, textarea:-webkit-autofill { -webkit-box-shadow: 0 0 0 30px #141418 inset !important; -webkit-text-fill-color: #ffffff !important; transition: background-color 5000s ease-in-out 0s; }
   </style>
 </head>
 <body class="fitness-theme bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+  @include('partials.permanent-audio')
   @include('partials.header')
   <main class="flex-1 {{ request()->routeIs('home') ? '' : 'pt-28 md:pt-30' }}">
     {{ $slot }}

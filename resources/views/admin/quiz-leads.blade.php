@@ -8,7 +8,6 @@
             </div>
             <nav class="admin-leads__nav" aria-label="Navigare administrare">
                 <a href="{{ route('admin.dashboard') }}">Dashboard admin</a>
-                <a href="{{ route('home') }}">Înapoi la site</a>
             </nav>
         </header>
 

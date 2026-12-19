@@ -32,6 +32,28 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
+    public function test_admin_can_access_both_dashboards_and_gets_admin_by_default(): void
+    {
+        config(['quiz.admin_email' => 'admin@example.test']);
+        $admin = User::factory()->create(['email' => 'admin@example.test']);
+
+        $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'password',
+        ])->assertRedirect(route('admin.dashboard', absolute: false));
+
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Bine ai revenit, '.$admin->name);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Dashboard admin')
+            ->assertSee('href="'.route('admin.dashboard').'"', false)
+            ->assertSee('Profilul meu')
+            ->assertSee('href="'.route('dashboard').'"', false);
+    }
+
     public function test_unverified_users_can_access_the_dashboard(): void
     {
         $user = User::factory()->unverified()->create();

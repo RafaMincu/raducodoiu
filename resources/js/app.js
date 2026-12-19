@@ -1,4 +1,6 @@
 import './bootstrap';
+import './legal-page-editor';
+import '@hotwired/turbo';
 
 import Alpine from 'alpinejs';
 

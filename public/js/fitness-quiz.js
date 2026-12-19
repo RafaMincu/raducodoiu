@@ -1,6 +1,11 @@
-document.addEventListener('DOMContentLoaded', function () {
+(() => {
+const initializedQuizForms = document.documentElement.__fitnessQuizForms ||
+  (document.documentElement.__fitnessQuizForms = new WeakSet());
+
+function initializeFitnessQuiz() {
   const form = document.querySelector('#fitness-quiz-form');
-  if (!form) return;
+  if (!form || initializedQuizForms.has(form)) return;
+  initializedQuizForms.add(form);
 
   const panel = form.querySelector('[data-quiz-panel]');
   const leadPanel = form.querySelector('[data-lead-panel]');
@@ -190,11 +195,16 @@ document.addEventListener('DOMContentLoaded', function () {
   questions.filter(function (question) {
     return !question.profile;
   }).forEach(function (question) {
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = `answers[${question.key}]`;
-    input.dataset.answer = question.key;
-    form.append(input);
+    let input = form.querySelector(`[data-answer="${question.key}"]`);
+
+    if (!input) {
+      input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = `answers[${question.key}]`;
+      input.dataset.answer = question.key;
+      form.append(input);
+    }
+
     hiddenAnswers[question.key] = input;
   });
 
@@ -533,4 +543,18 @@ document.addEventListener('DOMContentLoaded', function () {
     saveProgress();
     if (savedProgress) status.textContent = 'Progresul tău anterior a fost restaurat.';
   }
+}
+
+document.addEventListener('DOMContentLoaded', initializeFitnessQuiz);
+document.addEventListener('turbo:load', function () {
+  initializeFitnessQuiz();
+
+  const questionTitle = document.querySelector('[data-quiz-panel]:not([hidden]) [data-question-title]');
+  if (!questionTitle) return;
+
+  window.requestAnimationFrame(function () {
+    if (questionTitle.isConnected) questionTitle.focus({ preventScroll: true });
+  });
 });
+initializeFitnessQuiz();
+})();

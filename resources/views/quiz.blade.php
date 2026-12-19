@@ -3,14 +3,6 @@
         @csrf
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
 
-        <header class="quiz-topbar">
-            <a class="quiz-brand" href="{{ route('home') }}" aria-label="RaduCodoiu, pagina principală">
-                <img src="{{ asset('imagini/logo_rc.svg') }}" width="34" height="34" alt="">
-                <span>Radu<span>Codoiu</span></span>
-            </a>
-            <a class="quiz-exit" href="{{ route('home') }}">Ieși din evaluare <span aria-hidden="true">×</span></a>
-        </header>
-
         <main class="quiz-main">
             <section class="quiz-panel" data-quiz-panel aria-labelledby="quiz-question">
                 <div class="quiz-card-top">
@@ -136,5 +128,4 @@
         </main>
     </form>
 
-    <script src="{{ asset('js/fitness-quiz.js') }}" defer></script>
 </x-quiz-layout>

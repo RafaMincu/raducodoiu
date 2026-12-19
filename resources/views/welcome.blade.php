@@ -8,8 +8,6 @@
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
         <script src="{{ asset('js/carusel.js') }}"></script>
-        <script src="{{ asset('js/audio.js') }}"></script>
-        <script src="{{ asset('js/hero-quiz.js') }}" defer></script>
         <script src="{{ asset('js/testimonials.js') }}" defer></script>
     @endpush
 

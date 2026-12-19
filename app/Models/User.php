@@ -46,4 +46,13 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
         ];
     }
+
+    public function isAdmin(): bool
+    {
+        $adminEmail = config('quiz.admin_email');
+
+        return is_string($adminEmail)
+            && $adminEmail !== ''
+            && hash_equals(mb_strtolower($adminEmail), mb_strtolower($this->email));
+    }
 }

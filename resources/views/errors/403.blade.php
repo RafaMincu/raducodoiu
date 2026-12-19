@@ -2,7 +2,7 @@
     <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-orange-400">403 · Acces restricționat</p>
     <h1 class="text-3xl font-bold text-white">Nu ai acces la această pagină</h1>
     <p class="mt-4 text-sm leading-6 text-gray-300">
-        Contul conectat nu are permisiunea necesară pentru a vedea evaluările. Dacă ești administrator, conectează-te cu contul autorizat.
+        Contul conectat nu are permisiunea necesară pentru a accesa această zonă de administrare. Dacă ești administrator, conectează-te cu contul autorizat.
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-4">

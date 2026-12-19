@@ -1,15 +1,17 @@
 <x-app-layout>
-    <section class="mx-auto max-w-7xl px-6 py-10">
+    <section class="mx-auto max-w-[1200px] px-6 py-10">
         <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <p class="text-sm font-semibold uppercase tracking-[0.18em] text-orange-400">RaduCodoiu · Administrare</p>
                 <h1 class="mt-2 text-3xl font-bold text-white">Dashboard admin</h1>
                 <p class="mt-2 text-sm text-gray-400">Sumar și evaluări primite prin quiz.</p>
             </div>
-            <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
-               href="{{ route('quiz-leads.index') }}">
-                Vezi toate evaluările
-            </a>
+            <nav class="flex flex-wrap gap-3" aria-label="Administrare">
+                <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
+                    href="{{ route('quiz-leads.index') }}">
+                    Vezi toate evaluările
+                </a>
+            </nav>
         </div>
 
         <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -34,11 +36,8 @@
         </div>
 
         <section aria-labelledby="recent-leads-heading">
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="mb-4">
                 <h2 id="recent-leads-heading" class="text-xl font-bold text-white">Cele mai recente evaluări</h2>
-                <a class="text-sm font-semibold text-orange-300 hover:text-orange-200" href="{{ route('quiz-leads.index') }}">
-                    Deschide lista completă
-                </a>
             </div>
 
             <div class="overflow-hidden rounded-2xl border border-white/10 bg-gray-900">

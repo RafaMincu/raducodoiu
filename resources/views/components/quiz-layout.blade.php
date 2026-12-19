@@ -11,9 +11,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Oswald:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="{{ asset('js/hero-quiz.js') }}?v={{ filemtime(public_path('js/hero-quiz.js')) }}" defer></script>
+    <script src="{{ asset('js/fitness-quiz.js') }}?v={{ filemtime(public_path('js/fitness-quiz.js')) }}" defer></script>
+    <script src="{{ asset('js/audio.js') }}" defer></script>
 </head>
-<body class="fitness-theme quiz-page bg-gray-950 text-gray-100 min-h-screen">
+<body class="fitness-theme quiz-page bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+    @include('partials.permanent-audio')
+    @include('partials.header')
     {{ $slot }}
     @stack('scripts')
 </body>

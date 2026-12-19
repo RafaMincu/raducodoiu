@@ -1,20 +1,24 @@
-document.addEventListener('DOMContentLoaded', function () {
+function initializeBackgroundAudio() {
   const audio = document.getElementById('background-audio');
-  const toggle = document.getElementById('background-audio-toggle');
-  const seek = document.getElementById('background-audio-seek');
-  const playIcon = document.getElementById('background-audio-play-icon');
-  const pauseIcon = document.getElementById('background-audio-pause-icon');
-  const status = document.getElementById('background-audio-status');
   const preferenceKey = 'background-audio-enabled';
   const positionKey = 'background-audio-position';
+  const continuingKey = 'background-audio-continuing';
 
-  if (!audio || !toggle || !seek || !playIcon || !pauseIcon || !status) return;
+  if (!audio || document.documentElement.dataset.audioPlayerInitialized === 'true') return;
+  document.documentElement.dataset.audioPlayerInitialized = 'true';
 
   const savedPreference = localStorage.getItem(preferenceKey);
   const savedPosition = Number.parseFloat(localStorage.getItem(positionKey) || '0');
+  const shouldResume = savedPreference === 'true' || sessionStorage.getItem(continuingKey) === 'true';
   const shouldStartOnInteraction = savedPreference !== 'false';
 
   function updatePlaybackState(isPlaying) {
+    const toggle = document.getElementById('background-audio-toggle');
+    const playIcon = document.getElementById('background-audio-play-icon');
+    const pauseIcon = document.getElementById('background-audio-pause-icon');
+
+    if (!toggle || !playIcon || !pauseIcon) return;
+
     toggle.setAttribute('aria-pressed', String(isPlaying));
     toggle.setAttribute('aria-label', isPlaying ? 'Pune melodia pe pauză' : 'Redă melodia');
     playIcon.classList.toggle('hidden', isPlaying);
@@ -29,7 +33,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function updateSeek() {
-    if (!Number.isFinite(audio.duration)) return;
+    const seek = document.getElementById('background-audio-seek');
+
+    if (!seek || !Number.isFinite(audio.duration)) return;
 
     const progress = audio.duration > 0 ? (audio.currentTime / audio.duration) * 100 : 0;
     seek.max = String(audio.duration);
@@ -55,15 +61,24 @@ document.addEventListener('DOMContentLoaded', function () {
     updateSeek();
   }
 
+  function setStatus(message) {
+    const status = document.getElementById('background-audio-status');
+
+    if (status) {
+      status.textContent = message;
+    }
+  }
+
   async function playAudio() {
     try {
       await audio.play();
       localStorage.setItem(preferenceKey, 'true');
+      sessionStorage.setItem(continuingKey, 'true');
       updatePlaybackState(true);
-      status.textContent = 'Melodia a pornit.';
+      setStatus('Melodia a pornit.');
     } catch (error) {
       updatePlaybackState(false);
-      status.textContent = 'Melodia nu a putut porni.';
+      setStatus('Melodia nu a putut porni.');
       console.error('Nu s-a putut porni melodia:', error);
     }
   }
@@ -73,7 +88,9 @@ document.addEventListener('DOMContentLoaded', function () {
     playAudio();
   }
 
-  toggle.addEventListener('click', function () {
+  document.addEventListener('click', function (event) {
+    if (!(event.target instanceof Element) || !event.target.closest('#background-audio-toggle')) return;
+
     document.removeEventListener('click', startAudioOnFirstClick);
 
     if (audio.paused) {
@@ -84,12 +101,15 @@ document.addEventListener('DOMContentLoaded', function () {
     audio.pause();
     savePlaybackPosition();
     localStorage.setItem(preferenceKey, 'false');
+    sessionStorage.setItem(continuingKey, 'false');
     updatePlaybackState(false);
-    status.textContent = 'Melodia este pe pauză.';
+    setStatus('Melodia este pe pauză.');
   });
 
-  seek.addEventListener('input', function () {
-    audio.currentTime = Number(seek.value);
+  document.addEventListener('input', function (event) {
+    if (!(event.target instanceof HTMLInputElement) || event.target.id !== 'background-audio-seek') return;
+
+    audio.currentTime = Number(event.target.value);
     savePlaybackPosition();
     updateSeek();
   });
@@ -107,15 +127,38 @@ document.addEventListener('DOMContentLoaded', function () {
 
   audio.addEventListener('ended', function () {
     localStorage.setItem(positionKey, '0');
+    sessionStorage.setItem(continuingKey, 'false');
     updatePlaybackState(false);
-    status.textContent = 'Melodia s-a terminat.';
+    setStatus('Melodia s-a terminat.');
   });
 
-  window.addEventListener('pagehide', savePlaybackPosition);
+  window.addEventListener('pagehide', function () {
+    savePlaybackPosition();
 
-  if (shouldStartOnInteraction) {
+    if (!audio.paused) {
+      sessionStorage.setItem(continuingKey, 'true');
+    }
+  });
+
+  if (shouldResume || shouldStartOnInteraction) {
     document.addEventListener('click', startAudioOnFirstClick);
   }
 
   updateSeek();
-});
+
+  if (shouldResume) {
+    const resumeWhenReady = () => {
+      if (document.visibilityState === 'hidden') return;
+      playAudio();
+    };
+
+    if (audio.readyState >= 1) {
+      resumeWhenReady();
+    } else {
+      audio.addEventListener('loadedmetadata', resumeWhenReady, { once: true });
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initializeBackgroundAudio);
+document.addEventListener('turbo:load', initializeBackgroundAudio);

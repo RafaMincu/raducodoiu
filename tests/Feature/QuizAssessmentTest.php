@@ -175,6 +175,7 @@ class QuizAssessmentTest extends TestCase
             ->assertSee('Masă musculară')
             ->assertSee('De contactat')
             ->assertSee(route('quiz-leads.index'))
+            ->assertDontSee('Editează Termeni și Cookies')
             ->assertSee(route('quiz-leads.index').'#lead-'.$lead->id, false);
     }
 
@@ -300,7 +301,7 @@ class QuizAssessmentTest extends TestCase
         $this->actingAs($otherUser)
             ->get(route('quiz-leads.index'))
             ->assertForbidden()
-            ->assertSee('Contul conectat nu are permisiunea necesară pentru a vedea evaluările.');
+            ->assertSee('Contul conectat nu are permisiunea necesară pentru a accesa această zonă de administrare.');
 
         $this->actingAs($otherUser)
             ->get(route('admin.dashboard'))
@@ -312,7 +313,10 @@ class QuizAssessmentTest extends TestCase
         ]))
             ->get(route('quiz-leads.index'))
             ->assertOk()
-            ->assertSee('Evaluări primite');
+            ->assertSee('Evaluări primite')
+            ->assertSee('Dashboard admin')
+            ->assertDontSee('Editează Termeni și Cookies')
+            ->assertDontSee('Înapoi la site');
     }
 
     public function test_lead_collection_stays_disabled_until_an_admin_account_is_configured(): void
