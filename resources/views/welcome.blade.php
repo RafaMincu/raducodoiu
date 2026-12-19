@@ -86,9 +86,9 @@
     </section>
 
     {{-- ═══════════════ DESPRE ═══════════════ --}}
-    <section id="despre" class="py-24 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-6 py-10 lg:py-16">
-            <div class="text-center mb-10 lg:mb-12">
+    <section id="despre" class="py-12 lg:py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8 lg:mb-10">
                 <h2 class="text-3xl lg:text-4xl font-bold tracking-tight playfair mb-4 text-white">De ce să lucrezi cu
                     mine?</h2>
                 <div class="max-w-2xl mx-auto text-center md:text-left">
@@ -111,7 +111,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mt-16 lg:mt-24">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mt-12 lg:mt-16">
                 <div>
                     <h3
                         class="text-3xl lg:text-4xl font-bold tracking-tight playfair mb-4 lg:mb-6 text-center lg:text-left text-white">
@@ -121,7 +121,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <article class="p-5 bg-gray-800 rounded-2xl text-center">
                             <h4 class="font-semibold text-white mb-2">💪 Forță</h4>
-                            <p class="text-gray-400 text-sm">Planuri progressive.</p>
+                            <p class="text-gray-400 text-sm">Planuri progresive.</p>
                         </article>
                         <article class="p-5 bg-gray-800 rounded-2xl text-center">
                             <h4 class="font-semibold text-white mb-2">🔥 Ardere</h4>
@@ -296,7 +296,14 @@
                                 <div class="testimonial-story__copy">
                                     <div class="testimonial-story__text">
                                         <strong>{{ $testimonial['name'] }}</strong>
-                                        <blockquote>{{ $testimonial['quote'] }}</blockquote>
+                                        <details class="testimonial-story__details">
+                                            <summary>
+                                                <span class="testimonial-story__details-preview">{{ \Illuminate\Support\Str::words($testimonial['quote'], 30, '…') }}</span>
+                                                <span class="testimonial-story__details-expand">Citește povestea completă</span>
+                                                <span class="testimonial-story__details-collapse">Restrânge</span>
+                                            </summary>
+                                            <blockquote>{{ $testimonial['quote'] }}</blockquote>
+                                        </details>
                                         @if (!empty($testimonial['source']))
                                             <cite class="testimonial-story__source">{{ $testimonial['source'] }}</cite>
                                         @endif
@@ -359,7 +366,7 @@
                 </article>
                 <article class="p-8 bg-gray-800 rounded-3xl border border-gray-700 hover:border-orange-500 transition">
                     <div class="text-4xl font-bold text-orange-500 mb-2">Personalizat</div>
-                    <p class="text-gray-400 text-sm mb-6">-</p>
+                    <p class="text-gray-400 text-sm mb-6">Preț comunicat la cerere</p>
                     <ul class="space-y-3 text-gray-300 text-sm mb-8">
                         <li>Antrenamente nelimitate</li>
                         <li>1:1 cu antrenorul</li>
@@ -448,6 +455,18 @@
                     <h2 class="text-4xl font-bold tracking-tight playfair mb-4">Hai să începem</h2>
                     <p class="text-gray-400">Scrie-mi și îți trimit un plan gratuit.</p>
                 </div>
+                <div class="mb-10 text-center">
+                    <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Coach Codoiu! Am văzut activitatea ta și aș dori să aflu mai multe detalii despre cum putem colabora. Când ai disponibilitate pentru o scurtă discuție?') }}"
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-3 rounded-full bg-green-600 px-7 py-4 font-semibold text-white shadow-lg shadow-green-900/20 transition-colors hover:bg-green-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                        Scrie-mi pe WhatsApp
+                    </a>
+                </div>
                 <form hidden class="max-w-md mx-auto space-y-4"
                     onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-center text-orange-400 font-medium py-6\'>Mulțumesc! Te contactez curând.</p>';">
                     <input type="text" placeholder="Numele tău" required
@@ -470,15 +489,15 @@
                             d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
                 </a>
-                <a href="https://wa.me/+40742604057?text=Salut, Coach Codoiu! Am văzut activitatea ta și aș dori să aflu mai multe detalii despre cum putem colabora. Când ai disponibilitate pentru o scurtă discuție?"
-                    aria-label="WhatsApp"
-                    class="w-12 h-12 rounded-full bg-green-600/20 border border-green-500/30 flex items-center justify-center text-green-400 hover:bg-green-600 hover:text-white transition-all duration-300"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                <a href="https://wa.me/40742604057?text={{ rawurlencode('Salut, Coach Codoiu! Am văzut activitatea ta și aș dori să aflu mai multe detalii despre cum putem colabora. Când ai disponibilitate pentru o scurtă discuție?') }}"
+                    target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                    class="w-12 h-12 rounded-full bg-green-600/20 border border-green-500/30 flex items-center justify-center text-green-400 hover:bg-green-600 hover:text-white transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path
-                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg></a>
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                </a>
                 <a href="https://www.facebook.com/radu.codoiu" aria-label="Facebook"
                     class="w-12 h-12 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 hover:bg-blue-600 hover:text-white transition-all duration-300"><svg
                         xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"

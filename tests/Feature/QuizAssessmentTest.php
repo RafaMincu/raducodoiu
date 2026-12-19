@@ -50,6 +50,12 @@ class QuizAssessmentTest extends TestCase
             ->assertSee('testimonial-04-after.jpeg')
             ->assertSee('Campionatului Național de culturism și fitness')
             ->assertSee('Radu Codoiu · antrenor')
+            ->assertSee('Citește povestea completă')
+            ->assertSee('Preț comunicat la cerere')
+            ->assertSee('Planuri progresive')
+            ->assertDontSee('Planuri progressive')
+            ->assertSee('Scrie-mi pe WhatsApp')
+            ->assertSee('href="https://wa.me/40742604057?text=', false)
             ->assertSee('data-card-count="4"', false)
             ->assertSee('data-has-overflow="false"', false)
             ->assertDontSee('data-testimonial-count', false)
@@ -61,6 +67,10 @@ class QuizAssessmentTest extends TestCase
         $this->assertSame(
             8,
             substr_count($home->getContent(), 'loading="eager" decoding="async"')
+        );
+        $this->assertSame(
+            2,
+            substr_count($home->getContent(), 'href="https://wa.me/40742604057?text=')
         );
 
         $this->get(route('quiz'))

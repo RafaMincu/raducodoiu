@@ -2035,7 +2035,6 @@ body.fitness-theme::before {
 section.testimonial-demo[id] {
     position: relative;
     height: auto;
-    min-height: calc(100svh - var(--site-header-height) - 32px);
     overflow: visible;
     border-block: 1px solid rgba(255, 90, 31, 0.16);
     background:
@@ -2382,6 +2381,41 @@ section.testimonial-demo[id] {
     text-wrap: pretty;
 }
 
+.testimonial-story__details > summary {
+    color: #dedee2;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 450;
+    letter-spacing: 0.005em;
+    line-height: 1.55;
+    list-style: none;
+    text-wrap: pretty;
+}
+
+.testimonial-story__details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.testimonial-story__details-preview {
+    display: block;
+}
+
+.testimonial-story__details[open] .testimonial-story__details-preview,
+.testimonial-story__details[open] .testimonial-story__details-expand,
+.testimonial-story__details:not([open]) .testimonial-story__details-collapse {
+    display: none;
+}
+
+.testimonial-story__details-expand,
+.testimonial-story__details-collapse {
+    display: block;
+    margin-top: 8px;
+    color: #ff9a76;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
 .testimonial-story__source {
     display: block;
     margin-top: 12px;
@@ -2433,7 +2467,6 @@ section.testimonial-demo[id] {
     }
 
     section.testimonial-demo[id] {
-        min-height: auto;
         padding: 32px 24px 16px;
     }
 
@@ -2444,7 +2477,6 @@ section.testimonial-demo[id] {
 
 @media (max-width: 767px) {
     section.testimonial-demo[id] {
-        min-height: calc(100svh - var(--site-header-height) - 32px);
         padding: 24px 16px 32px;
     }
 

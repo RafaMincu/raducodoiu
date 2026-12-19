@@ -95,6 +95,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     track.addEventListener('pointerdown', function (event) {
         if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        if (
+            event.target instanceof Element
+            && event.target.closest('a, button, summary, input, select, textarea, [contenteditable="true"]')
+        ) return;
 
         dragState = {
             pointerId: event.pointerId,
