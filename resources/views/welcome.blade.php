@@ -547,7 +547,7 @@
                         Începe cu evaluarea
                     </h3>
                     <p class="mt-2 max-w-xl text-sm leading-5 text-gray-400">
-                        Răspunde la 10 întrebări despre obiectivul, experiența și programul tău. În doar 1 minut conturăm următorul pas.
+                        Răspunde la 10 întrebări despre obiectivul, experiența și programul tău. Durează 1 minut.
                     </p>
 
                     <div class="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
